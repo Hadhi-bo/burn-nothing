@@ -47,10 +47,12 @@ Fill in one row per tester, straight after the test.
 
 | # | Role | Date | What they did | What worked | What was hard / wrong | What they suggested | What we changed |
 |---|---|---|---|---|---|---|---|
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | Engineer | 15 Dec 2026 | Logged burns (40→10 kg and 40→3 kg), read the farmer message, did the sand test with 0% and 2% cups, looked at the checklist | Simple inputs, instant yield feedback, low-yield warning shown correctly, short bilingual message with a clear next step, Compare worked with only some rows filled | Not clear whether all 24 sand-test fields must be filled; low-yield warning appeared on screen but not in the farmer message; data stays only on the device; CO2 figure could confuse farmers | Put the low-yield warning in the farmer message; add how much biochar per palm; include smoke and peak temperature in the message; label CO2 as an estimate; have a native speaker check the Arabic; show a clear benefit (money or soil) | Warning now included in the message (EN + AR); peak temperature, smoke and yield added to the message; CO2 labelled as an estimate; sand test now says 0% plus one level is enough |
+| 2 | (second tester to be added) | | | | | | |
 
 ## What we learned
 
-(Fill in after the tests: the 2–3 most important findings, and what we will change before 19 December.)
+1. **The farmer message is the product.** Anything the app knows (a bad burn, smoke, temperature) must be in the message, not just on screen. Fixed on 15 Dec.
+2. **Farmers need a reason to keep logging:** a clear benefit in money or soil, and an Arabic check by a native speaker. Planned before 19 Dec.
+3. **Data only on the device is fragile.** Burns should be sent or backed up (the WhatsApp report already does part of this). Planned.
+4. **Still to do:** the amount of biochar per palm, which will come from our real sand tests.

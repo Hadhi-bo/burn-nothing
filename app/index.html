@@ -99,7 +99,7 @@
   <section id="tab-sand" class="hidden">
     <div class="card">
       <h2>Water-holding test</h2>
-      <p class="hint" style="margin-top:0">Weigh each cup of dry sand mix (with holes in the bottom). Water it until it drains, cover it, let it drain, then weigh again. Enter both weights in grams.</p>
+      <p class="hint" style="margin-top:0">Weigh each cup of dry sand mix (with holes in the bottom). Water it until it drains, cover it, let it drain, then weigh again. Enter both weights in grams. You don't need to fill every row: plain sand (0%) plus at least one biochar level is enough to compare.</p>
       <table>
         <thead><tr><th>Biochar</th><th>Cup</th><th>Dry (g)</th><th>Wet (g)</th></tr></thead>
         <tbody id="sandRows"></tbody>
@@ -191,16 +191,28 @@ $("calcBtn").addEventListener("click", () => {
 
   const where = place ? ` at ${place}` : "";
   const whereAr = place ? ` في ${place}` : "";
+  const smokeEn = {low:"little or none", medium:"some", heavy:"heavy"}[smoke];
+  const smokeAr = {low:"قليل أو لا يوجد", medium:"متوسط", heavy:"كثيف"}[smoke];
+  let noteEn = "", noteAr = "";
+  if (yieldPct < 10) {
+    noteEn = `\n⚠ Note: the yield was low (${fmt(yieldPct)}%). The burn probably went too far. Quench earlier next time.`;
+    noteAr = `\n⚠ ملاحظة: كانت نسبة الإنتاج منخفضة (${fmt(yieldPct)}٪). على الأرجح استمر الحرق أكثر من اللازم. أطفئه بالماء في وقت أبكر في المرة القادمة.`;
+  } else if (yieldPct > 40) {
+    noteEn = `\n⚠ Note: the yield was very high (${fmt(yieldPct)}%). Some waste may not have fully turned into biochar. Check for brown, unburned pieces.`;
+    noteAr = `\n⚠ ملاحظة: كانت نسبة الإنتاج مرتفعة جداً (${fmt(yieldPct)}٪). قد لا تكون كل المخلفات قد تحولت إلى فحم حيوي. تحقق من وجود قطع بنية غير محترقة.`;
+  }
+  const tempEn = peak !== null ? `\n• Peak temperature: ${fmt(peak,0)} °C. Smoke: ${smokeEn}.` : `\n• Smoke: ${smokeEn}.`;
+  const tempAr = peak !== null ? `\n• أعلى درجة حرارة: ${fmt(peak,0)} درجة مئوية. الدخان: ${smokeAr}.` : `\n• الدخان: ${smokeAr}.`;
   $("msgEn").textContent =
 `Burn Nothing – burn report (${date})${where}
-• ${fmt(mIn)} kg of palm waste was turned into ${fmt(cOut)} kg of biochar instead of being burned.
-• Estimated CO₂ locked away: ${fmt(co2)} kg.
-• Next step: mix the biochar into the soil around your palms. We will confirm the right amount for your soil with you.`;
+• ${fmt(mIn)} kg of palm waste was turned into ${fmt(cOut)} kg of biochar instead of being burned (yield ${fmt(yieldPct)}%).${tempEn}
+• Estimated CO₂ locked away: ${fmt(co2)} kg. This is an estimate of the carbon kept out of the air, not a certified figure.
+• Next step: mix the biochar into the soil around your palms. We will confirm the right amount for your soil with you.${noteEn}`;
   $("msgAr").textContent =
 `لا نحرق شيئاً – تقرير الحرق (${date})${whereAr}
-• تم تحويل ${fmt(mIn)} كغ من مخلفات النخيل إلى ${fmt(cOut)} كغ من الفحم الحيوي بدلاً من حرقها.
-• ثاني أكسيد الكربون المخزّن (تقديرياً): ${fmt(co2)} كغ.
-• الخطوة التالية: اخلط الفحم الحيوي مع التربة حول النخيل، وسنؤكد معك الكمية المناسبة لتربتك.`;
+• تم تحويل ${fmt(mIn)} كغ من مخلفات النخيل إلى ${fmt(cOut)} كغ من الفحم الحيوي بدلاً من حرقها (نسبة الإنتاج ${fmt(yieldPct)}٪).${tempAr}
+• ثاني أكسيد الكربون المخزّن (تقديرياً): ${fmt(co2)} كغ. هذا تقدير للكربون الذي لم يصل إلى الهواء، وليس رقماً معتمداً.
+• الخطوة التالية: اخلط الفحم الحيوي مع التربة حول النخيل، وسنؤكد معك الكمية المناسبة لتربتك.${noteAr}`;
   $("actionNote").textContent = "";
   $("resultCard").classList.remove("hidden");
   $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
