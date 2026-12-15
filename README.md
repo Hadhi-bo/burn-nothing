@@ -25,7 +25,9 @@ Biochar from date palm waste has already been shown to work in UAE soil by resea
 
 | Path | What it is |
 |---|---|
+| `app/index.html` | **Burn Log app (working core):** log a burn, yield + CO2 estimate, farmer report in English and Arabic, sand-test comparison, burn checklist. Live: https://hadhi-bo.github.io/burn-nothing/app/ |
 | `docs/design.md` | Kiln design, Burn Box design, carbon estimate method, test protocols, safety |
+| `docs/testing.md` | User test script, questions and record of tests |
 | `firmware/burn_box/burn_box.ino` | Burn Box firmware (ESP32): thermocouples + load cell, CSV logging |
 | `tools/carbon_estimate.py` | Turns a burn log (mass in/out) into yield and estimated CO2 stored |
 | `data/` | Burn logs and test results (filled in as tests run) |
@@ -36,6 +38,8 @@ Biochar from date palm waste has already been shown to work in UAE soil by resea
 - [x] Kiln design (first version) and test protocols written
 - [x] Burn Box firmware v0.1 written
 - [x] Carbon estimate tool written and tested on an example
+- [x] Burn Log app: working core for logging burns, reporting to farmers and comparing sand tests
+- [ ] User tests with at least 2 real people (see `docs/testing.md`)
 - [ ] Parts bought and Burn Box assembled
 - [ ] First test burn (supervised, safe outdoor site)
 - [ ] Water-holding and salt tests on real sand + biochar
