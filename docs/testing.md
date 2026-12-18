@@ -48,7 +48,9 @@ Fill in one row per tester, straight after the test.
 | # | Role | Date | What they did | What worked | What was hard / wrong | What they suggested | What we changed |
 |---|---|---|---|---|---|---|---|
 | 1 | Engineer | 15 Dec 2026 | Logged burns (40→10 kg and 40→3 kg), read the farmer message, did the sand test with 0% and 2% cups, looked at the checklist | Simple inputs, instant yield feedback, low-yield warning shown correctly, short bilingual message with a clear next step, Compare worked with only some rows filled | Not clear whether all 24 sand-test fields must be filled; low-yield warning appeared on screen but not in the farmer message; data stays only on the device; CO2 figure could confuse farmers | Put the low-yield warning in the farmer message; add how much biochar per palm; include smoke and peak temperature in the message; label CO2 as an estimate; have a native speaker check the Arabic; show a clear benefit (money or soil) | Warning now included in the message (EN + AR); peak temperature, smoke and yield added to the message; CO2 labelled as an estimate; sand test now says 0% plus one level is enough |
-| 2 | (second tester to be added) | | | | | | |
+| 2 | Student | Dec 2026 (before 15 Dec) | Logged a burn with 40 kg in and 3 kg out, read the farmer message, looked at the sand test | Got the expected result: 7.5% yield, about 5.7 kg CO2, and the low-yield warning | Found "dry kg" and "peak bed temperature" hard to understand; the sand test only makes sense if someone explains the cup method first; doubted a farmer would log burns himself | An operator logs the burn and the farmer receives the result; show what the farmer gains (money or soil); make the app Arabic-first | Plain labels ("Weigh it after it has dried in the sun", "Hottest temperature in the kiln"); full Arabic version; step-by-step sand test; app rebuilt for a kiln operator; value in AED (v0.3, 18 Dec) |
+
+Note: tester 2's notes come from the team's test summary written for Milestone 3. Tester 1 also asked for a check on impossible inputs (more biochar out than waste in); this was added.
 
 ## What we learned
 

@@ -55,6 +55,7 @@ Full records: [`docs/testing.md`](docs/testing.md)
 | Tester (role) | What they did | What they said | What we changed |
 |---|---|---|---|
 | Engineer | Logged two burns (40→10 kg and 40→3 kg), read the farmer message, did the sand test, read the checklist | Inputs simple, warning shown correctly. But the low-yield warning wasn't in the farmer message, it wasn't clear if all sand-test rows were needed, and the CO₂ figure could confuse farmers. Asked for biochar per palm, a clear benefit, and a native Arabic check | Warnings, temperature and smoke now in the message; CO₂ labelled as an estimate; sand test explains partial entry and has step-by-step instructions; biochar-per-palm guide; value shown in AED |
+| Student | Logged a burn (40→3 kg), read the farmer message, looked at the sand test | Got the right result (7.5% yield, low-yield warning). But "dry kg" and "peak bed temperature" were hard to understand, the sand test needs the cup method explained, and a farmer won't log burns himself. Suggested an operator logs and the farmer gets the result; asked for a clear benefit and Arabic first | Plain labels; full Arabic version; step-by-step sand test; app rebuilt for a kiln operator; value in AED |
 
 **What we learned**
 1. **The farmer report is the product.** Anything the app knows about a burn must reach the farmer, not stay on screen.
