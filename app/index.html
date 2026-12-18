@@ -5,92 +5,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burn Nothing – Burn Log</title>
 <style>
-  :root { --bg:#f5f2ec; --card:#fffdf9; --ink:#1f2a1f; --muted:#5f6b5f; --green:#2f6b3a; --green2:#3d8a4b; --line:#ddd6c8; --warn:#9a5b00; --warnbg:#fff3dc; }
+  :root { --bg:#f5f2ec; --card:#fffdf9; --ink:#1f2a1f; --muted:#5f6b5f; --green:#2f6b3a; --green2:#3d8a4b; --line:#ddd6c8; --warn:#9a5b00; --warnbg:#fff3dc; --gold:#8a5a12; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Arabic",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
   .wrap { max-width:760px; margin:0 auto; padding:16px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
   h1 { font-size:24px; margin:8px 0 2px; }
-  .sub { color:var(--muted); margin:0 0 14px; font-size:15px; }
+  .sub { color:var(--muted); margin:0 0 6px; font-size:15px; }
+  .who { font-size:13px; color:var(--green); background:#eaf2e8; display:inline-block; padding:4px 10px; border-radius:20px; margin:0 0 14px; }
+  .lang { border:1.5px solid var(--green); background:#fff; color:var(--green); border-radius:20px; padding:6px 14px; font-size:15px; cursor:pointer; white-space:nowrap; margin-top:8px; }
   .tabs { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
   .tab { border:1px solid var(--line); background:var(--card); padding:9px 14px; border-radius:8px; cursor:pointer; font-size:15px; color:var(--ink); }
   .tab.on { background:var(--green); color:#fff; border-color:var(--green); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px; }
   .card h2 { font-size:18px; margin:0 0 10px; }
   label { display:block; font-size:14px; font-weight:600; margin:10px 0 4px; }
-  .hint { font-weight:400; color:var(--muted); }
+  .hint { font-weight:400; color:var(--muted); font-size:13px; }
   input, select, textarea { width:100%; padding:10px; font-size:16px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
   textarea { min-height:64px; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .btn { background:var(--green); color:#fff; border:0; padding:11px 16px; border-radius:8px; font-size:15px; cursor:pointer; margin-top:12px; margin-right:6px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .btn { background:var(--green); color:#fff; border:0; padding:11px 16px; border-radius:8px; font-size:15px; cursor:pointer; margin-top:12px; margin-inline-end:6px; }
   .btn:hover { background:var(--green2); }
   .btn.ghost { background:transparent; color:var(--green); border:1.5px solid var(--green); }
-  .results { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+  .results { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px; }
   .stat { background:#f0f5ef; border-radius:10px; padding:12px; text-align:center; }
-  .stat .v { font-size:24px; font-weight:700; color:var(--green); }
+  .stat.money { background:#fbf3e3; }
+  .stat .v { font-size:22px; font-weight:700; color:var(--green); }
+  .stat.money .v { color:var(--gold); }
   .stat .k { font-size:12px; color:var(--muted); }
+  .scale { font-size:14px; background:#f7f7f4; border-radius:8px; padding:10px 12px; margin-top:10px; }
   .msg { white-space:pre-wrap; background:#f7f7f4; border:1px dashed var(--line); border-radius:8px; padding:12px; font-size:15px; margin-top:8px; }
   .msg.ar { direction:rtl; text-align:right; font-size:16px; }
+  .msg:not(.ar) { direction:ltr; text-align:left; }
   .warn { background:var(--warnbg); color:var(--warn); border-radius:8px; padding:10px 12px; font-size:14px; margin-top:10px; }
   .err { color:#a12a1a; font-size:14px; margin-top:8px; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { border-bottom:1px solid var(--line); padding:7px 4px; text-align:left; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 4px; text-align:start; }
   td input { padding:7px; font-size:15px; }
-  .check { display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .check { display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px solid var(--line); font-size:15px; font-weight:400; }
   .check input { width:auto; margin-top:5px; }
+  .steps { margin:0 0 12px; padding-inline-start:20px; font-size:14px; color:var(--muted); }
   .foot { font-size:12px; color:var(--muted); margin:18px 0 30px; }
   .hidden { display:none; }
-  @media (max-width:560px) { .grid2, .results { grid-template-columns:1fr; } }
+  [dir="rtl"] body { text-align:right; }
+  @media (max-width:600px) { .grid2, .grid3 { grid-template-columns:1fr; } .results { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Burn Nothing – Burn Log</h1>
-  <p class="sub">Turn palm waste into biochar instead of burning it. Log each burn, see what it saved, and send the farmer a simple report.</p>
+  <div class="top">
+    <div>
+      <h1 data-i="title">Burn Nothing – Burn Log</h1>
+      <p class="sub" data-i="sub">Turn palm waste into biochar instead of burning it. Log each burn, see what it saved, and send the farmer a simple report.</p>
+      <span class="who" data-i="who">For the kiln operator: you log the burn, the farmer gets the report.</span>
+    </div>
+    <button class="lang" id="langBtn" aria-label="Switch language">العربية</button>
+  </div>
 
   <div class="tabs" role="tablist">
-    <button class="tab on" data-tab="log" role="tab">1. Log a burn</button>
-    <button class="tab" data-tab="sand" role="tab">2. Sand test</button>
-    <button class="tab" data-tab="check" role="tab">3. Burn checklist</button>
-    <button class="tab" data-tab="history" role="tab">4. My burns</button>
+    <button class="tab on" data-tab="log" role="tab" data-i="tab1">1. Log a burn</button>
+    <button class="tab" data-tab="sand" role="tab" data-i="tab2">2. Sand test</button>
+    <button class="tab" data-tab="check" role="tab" data-i="tab3">3. Burn checklist</button>
+    <button class="tab" data-tab="history" role="tab" data-i="tab4">4. My burns</button>
   </div>
 
   <!-- 1. LOG A BURN -->
   <section id="tab-log">
     <div class="card">
-      <h2>Burn details</h2>
+      <h2 data-i="burnDetails">Burn details</h2>
       <div class="grid2">
-        <div><label for="date">Date</label><input id="date" type="date"></div>
-        <div><label for="place">Farm or place <span class="hint">(optional)</span></label><input id="place" placeholder="e.g. Farm in Liwa"></div>
+        <div><label for="date" data-i="lDate">Date</label><input id="date" type="date"></div>
+        <div><label for="place"><span data-i="lPlace">Farm or place</span> <span class="hint" data-i="optional">(optional)</span></label><input id="place" data-ph="phPlace" placeholder="e.g. Farm in Liwa"></div>
       </div>
       <div class="grid2">
-        <div><label for="massIn">Dry palm waste in (kg)</label><input id="massIn" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 40"></div>
-        <div><label for="charOut">Dry biochar out (kg)</label><input id="charOut" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 10"></div>
+        <div><label for="massIn"><span data-i="lIn">Palm waste put in (kg)</span><br><span class="hint" data-i="hIn">Weigh it after it has dried in the sun</span></label><input id="massIn" type="number" min="0" step="0.1" inputmode="decimal" placeholder="40"></div>
+        <div><label for="charOut"><span data-i="lOut">Biochar taken out (kg)</span><br><span class="hint" data-i="hOut">Weigh it after it has dried</span></label><input id="charOut" type="number" min="0" step="0.1" inputmode="decimal" placeholder="10"></div>
       </div>
       <div class="grid2">
-        <div><label for="peak">Peak bed temperature (°C) <span class="hint">(optional)</span></label><input id="peak" type="number" min="0" step="1" inputmode="numeric" placeholder="from the Burn Box"></div>
-        <div><label for="smoke">Smoke during the burn</label>
-          <select id="smoke"><option value="low">Little or none</option><option value="medium">Some</option><option value="heavy">Heavy</option></select></div>
+        <div><label for="peak"><span data-i="lPeak">Hottest temperature in the kiln (°C)</span> <span class="hint" data-i="optSensor">(optional, from the sensor)</span></label><input id="peak" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div><label for="smoke" data-i="lSmoke">Smoke during the burn</label>
+          <select id="smoke"><option value="low" data-i="sLow">Little or none</option><option value="medium" data-i="sMed">Some</option><option value="heavy" data-i="sHeavy">Heavy</option></select></div>
       </div>
-      <label for="notes">Notes <span class="hint">(optional)</span></label>
-      <textarea id="notes" placeholder="Anything that went well or badly"></textarea>
-      <button class="btn" id="calcBtn">Calculate</button>
+      <label for="notes"><span data-i="lNotes">Notes</span> <span class="hint" data-i="optional">(optional)</span></label>
+      <textarea id="notes" data-ph="phNotes" placeholder="Anything that went well or badly"></textarea>
+      <button class="btn" id="calcBtn" data-i="calc">Calculate</button>
       <div class="err" id="logErr"></div>
     </div>
 
     <div class="card hidden" id="resultCard">
-      <h2>Result</h2>
+      <h2 data-i="result">Result</h2>
       <div class="results">
-        <div class="stat"><div class="v" id="rYield">–</div><div class="k">Yield (char / waste)</div></div>
-        <div class="stat"><div class="v" id="rCO2">–</div><div class="k">Estimated CO₂ stored (kg)</div></div>
-        <div class="stat"><div class="v" id="rAvoid">–</div><div class="k">Palm waste not burned (kg)</div></div>
+        <div class="stat"><div class="v" id="rAvoid">–</div><div class="k" data-i="kAvoid">kg of palm waste not burned</div></div>
+        <div class="stat"><div class="v" id="rYield">–</div><div class="k" data-i="kYield">Yield (biochar ÷ waste)</div></div>
+        <div class="stat"><div class="v" id="rCO2">–</div><div class="k" data-i="kCO2">kg CO₂ kept out of the air (estimate)</div></div>
+        <div class="stat money"><div class="v" id="rAED">–</div><div class="k" data-i="kAED">Possible carbon-credit value (estimate)</div></div>
       </div>
+      <div class="scale" id="rScale"></div>
       <div id="rWarn"></div>
-      <h2 style="margin-top:16px">Message for the farmer</h2>
-      <div class="msg" id="msgEn"></div>
+
+      <h2 style="margin-top:16px" data-i="mixTitle">How many palms can this biochar treat?</h2>
+      <p class="hint" style="margin-top:0" data-i="mixHint">A starting guide: mix the biochar into the top 20 cm of soil around each palm. Confirm the best amount with the sand test.</p>
+      <div class="grid3">
+        <div><label for="mixRate" data-i="lRate">Amount to mix in</label>
+          <select id="mixRate"><option value="1">1%</option><option value="2" selected>2%</option><option value="4">4%</option></select></div>
+        <div><label for="mixDia" data-i="lDia">Root area width (m)</label><input id="mixDia" type="number" min="0.5" max="6" step="0.5" value="2" inputmode="decimal"></div>
+        <div><label data-i="lPer">Biochar per palm</label><div class="v" style="font-size:20px;font-weight:700;color:var(--green);padding-top:6px" id="mixPer">–</div></div>
+      </div>
+      <div class="scale" id="mixOut"></div>
+
+      <h2 style="margin-top:16px" data-i="msgTitle">Report for the farmer</h2>
       <div class="msg ar" id="msgAr" lang="ar"></div>
-      <button class="btn" id="waBtn">Send on WhatsApp</button>
-      <button class="btn ghost" id="copyBtn">Copy message</button>
-      <button class="btn ghost" id="saveBtn">Save to My burns</button>
+      <div class="msg" id="msgEn" lang="en"></div>
+      <button class="btn" id="waBtn" data-i="wa">Send on WhatsApp</button>
+      <button class="btn ghost" id="copyBtn" data-i="copy">Copy report</button>
+      <button class="btn ghost" id="saveBtn" data-i="save">Save to My burns</button>
       <div class="hint" id="actionNote" style="margin-top:8px"></div>
     </div>
   </section>
@@ -98,18 +127,26 @@
   <!-- 2. SAND TEST -->
   <section id="tab-sand" class="hidden">
     <div class="card">
-      <h2>Water-holding test</h2>
-      <p class="hint" style="margin-top:0">Weigh each cup of dry sand mix (with holes in the bottom). Water it until it drains, cover it, let it drain, then weigh again. Enter both weights in grams. You don't need to fill every row: plain sand (0%) plus at least one biochar level is enough to compare.</p>
+      <h2 data-i="sandTitle">Water-holding test</h2>
+      <p class="hint" style="margin-top:0" data-i="sandIntro">This test shows how much more water sand holds when biochar is mixed in.</p>
+      <ol class="steps">
+        <li data-i="sandS1">Make small holes in the bottom of each cup.</li>
+        <li data-i="sandS2">Fill each cup with dry sand (for example 500 g). Mix biochar into some cups: 2% means 10 g of biochar in 500 g of sand.</li>
+        <li data-i="sandS3">Weigh each cup dry and write it down.</li>
+        <li data-i="sandS4">Pour water until it runs out of the bottom. Cover the top and let it drain for at least 1 hour.</li>
+        <li data-i="sandS5">Weigh each cup again (wet) and enter both weights below.</li>
+      </ol>
+      <p class="hint" data-i="sandPartial">You don't need every row. Plain sand (0%) plus at least one biochar level is enough to compare.</p>
       <table>
-        <thead><tr><th>Biochar</th><th>Cup</th><th>Dry (g)</th><th>Wet (g)</th></tr></thead>
+        <thead><tr><th data-i="thBio">Biochar</th><th data-i="thCup">Cup</th><th data-i="thDry">Dry (g)</th><th data-i="thWet">Wet (g)</th></tr></thead>
         <tbody id="sandRows"></tbody>
       </table>
-      <button class="btn" id="sandBtn">Compare</button>
+      <button class="btn" id="sandBtn" data-i="compare">Compare</button>
       <div class="err" id="sandErr"></div>
     </div>
     <div class="card hidden" id="sandResult">
-      <h2>Water held</h2>
-      <table><thead><tr><th>Biochar</th><th>Cups used</th><th>Water held (% of dry weight)</th><th>vs plain sand</th></tr></thead><tbody id="sandOut"></tbody></table>
+      <h2 data-i="held">Water held</h2>
+      <table><thead><tr><th data-i="thBio">Biochar</th><th data-i="thCups">Cups</th><th data-i="thHeld">Water held (% of dry weight)</th><th data-i="thVs">vs plain sand</th></tr></thead><tbody id="sandOut"></tbody></table>
       <div class="msg" id="sandSummary"></div>
     </div>
   </section>
@@ -117,9 +154,9 @@
   <!-- 3. CHECKLIST -->
   <section id="tab-check" class="hidden">
     <div class="card">
-      <h2>Before you light</h2>
+      <h2 data-i="before">Before you light</h2>
       <div id="checkBefore"></div>
-      <h2 style="margin-top:16px">During and after the burn</h2>
+      <h2 style="margin-top:16px" data-i="during">During and after the burn</h2>
       <div id="checkDuring"></div>
       <p class="hint" id="checkStatus"></p>
     </div>
@@ -128,191 +165,345 @@
   <!-- 4. HISTORY -->
   <section id="tab-history" class="hidden">
     <div class="card">
-      <h2>My burns</h2>
-      <div id="historyBox"><p class="hint">No burns saved yet.</p></div>
-      <button class="btn ghost" id="csvBtn">Download as CSV</button>
-      <button class="btn ghost" id="clearBtn">Clear saved burns</button>
+      <h2 data-i="myBurns">My burns</h2>
+      <div id="historyBox"></div>
+      <button class="btn ghost" id="csvBtn" data-i="csv">Download as CSV</button>
+      <button class="btn ghost" id="clearBtn" data-i="clear">Clear saved burns</button>
     </div>
   </section>
 
-  <p class="foot">Prototype v0.2. CO₂ figures are estimates (carbon fraction 0.65, permanence 0.8, × 44/12), not certified carbon credits. Saved burns stay on this device only. Built with help from AI tools (Claude).</p>
+  <p class="foot" data-i="foot">Prototype v0.3. CO₂ figures are estimates (carbon share 0.65, permanence 0.8, × 44/12), not certified carbon credits. Carbon value uses about USD 136 per tonne CO₂ (2026 average biochar removal-credit price) at 3.67 AED per USD, and is not money already earned. Saved burns stay on this device only. Arabic text to be checked by a native speaker. Built with help from AI tools (Claude).</p>
 </div>
 
 <script>
+// ---------------- constants ----------------
 const CARBON_FRACTION = 0.65, PERMANENCE = 0.8, CO2_PER_C = 44/12;
+const USD_PER_T_CO2 = 136, AED_PER_USD = 3.6725;
+const SOIL_DENSITY = 1500;   // kg per m³, dry sandy soil
+const MIX_DEPTH = 0.2;       // m (top 20 cm)
 const $ = id => document.getElementById(id);
 let current = null;
 
-// ---------- tabs ----------
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
-  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
-  ["log","sand","check","history"].forEach(n => $("tab-"+n).classList.toggle("hidden", n !== t.dataset.tab));
-  if (t.dataset.tab === "history") renderHistory();
-}));
+// ---------------- language ----------------
+const T = {
+ en: {
+  title:"Burn Nothing – Burn Log",
+  sub:"Turn palm waste into biochar instead of burning it. Log each burn, see what it saved, and send the farmer a simple report.",
+  who:"For the kiln operator: you log the burn, the farmer gets the report.",
+  tab1:"1. Log a burn", tab2:"2. Sand test", tab3:"3. Burn checklist", tab4:"4. My burns",
+  burnDetails:"Burn details", lDate:"Date", lPlace:"Farm or place", optional:"(optional)", phPlace:"e.g. Farm in Liwa",
+  lIn:"Palm waste put in (kg)", hIn:"Weigh it after it has dried in the sun",
+  lOut:"Biochar taken out (kg)", hOut:"Weigh it after it has dried",
+  lPeak:"Hottest temperature in the kiln (°C)", optSensor:"(optional, from the sensor)",
+  lSmoke:"Smoke during the burn", sLow:"Little or none", sMed:"Some", sHeavy:"Heavy",
+  lNotes:"Notes", phNotes:"Anything that went well or badly", calc:"Calculate",
+  result:"Result", kAvoid:"kg of palm waste not burned", kYield:"Yield (biochar ÷ waste)",
+  kCO2:"kg CO₂ kept out of the air (estimate)", kAED:"Possible carbon-credit value (estimate)",
+  mixTitle:"How many palms can this biochar treat?",
+  mixHint:"A starting guide: mix the biochar into the top 20 cm of soil around each palm. Confirm the best amount with the sand test.",
+  lRate:"Amount to mix in", lDia:"Root area width (m)", lPer:"Biochar per palm",
+  msgTitle:"Report for the farmer", wa:"Send on WhatsApp", copy:"Copy report", save:"Save to My burns",
+  sandTitle:"Water-holding test",
+  sandIntro:"This test shows how much more water sand holds when biochar is mixed in.",
+  sandS1:"Make small holes in the bottom of each cup.",
+  sandS2:"Fill each cup with dry sand (for example 500 g). Mix biochar into some cups: 2% means 10 g of biochar in 500 g of sand.",
+  sandS3:"Weigh each cup dry and write it down.",
+  sandS4:"Pour water until it runs out of the bottom. Cover the top and let it drain for at least 1 hour.",
+  sandS5:"Weigh each cup again (wet) and enter both weights below.",
+  sandPartial:"You don't need every row. Plain sand (0%) plus at least one biochar level is enough to compare.",
+  thBio:"Biochar", thCup:"Cup", thDry:"Dry (g)", thWet:"Wet (g)", compare:"Compare",
+  held:"Water held", thCups:"Cups", thHeld:"Water held (% of dry weight)", thVs:"vs plain sand",
+  before:"Before you light", during:"During and after the burn",
+  myBurns:"My burns", csv:"Download as CSV", clear:"Clear saved burns",
+  foot:"Prototype v0.3. CO₂ figures are estimates (carbon share 0.65, permanence 0.8, × 44/12), not certified carbon credits. Carbon value uses about USD 136 per tonne CO₂ (2026 average biochar removal-credit price) at 3.67 AED per USD, and is not money already earned. Saved burns stay on this device only. Arabic text to be checked by a native speaker. Built with help from AI tools (Claude).",
+  // dynamic
+  eIn:"Enter the palm waste weight in kg (more than 0).",
+  eOut:"Enter the biochar weight in kg.",
+  eOutMore:"Biochar out can't be more than palm waste in. Check the numbers.",
+  eZero:"Biochar out is 0. If nothing was made, the burn went to ash. Check the numbers.",
+  eHuge:"That is more than 5,000 kg in one burn. Check the number (kg, not grams).",
+  wBig:"More than 200 kg in one burn is unusual for a small farm kiln. Check the weight.",
+  wSmall:"Less than 1 kg of waste is very small. Check the units (kg, not tonnes).",
+  wLow:"Yield is low (under 10%). The burn probably went too far and turned biochar into ash. Quench earlier next time.",
+  wHigh:"Yield is very high (over 40%). Part of the waste may not have fully turned into biochar. Check for brown, unburned pieces.",
+  wTemp:"The hottest temperature was under 450 °C. The biochar may be less stable, so the CO₂ estimate is probably too high for this burn.",
+  wSmoke:"Heavy smoke usually means the layers were too thick or the waste was wet. Add thinner layers and use drier waste.",
+  scale:(y,c,co2,aed)=>`At this yield, 1 tonne of palm waste gives about ${c} kg of biochar, keeps about ${co2} kg of CO₂ out of the air, and could be worth about AED ${aed} as a carbon-removal credit.`,
+  mixOut:(n,per)=>`This burn's biochar is enough for about ${n} palm(s) at ${per} kg each.`,
+  copied:"Report copied.", copyFail:"Couldn't copy automatically. Select the report text and copy it.",
+  saved:"Saved to My burns on this device.", savedMem:"Saved for this visit only (this browser blocks storage).",
+  noBurns:"No burns saved yet.",
+  hist:(n,m,c,co2,aed)=>`<strong>${n}</strong> burns · <strong>${m}</strong> kg waste not burned · <strong>${c}</strong> kg biochar · <strong>${co2}</strong> kg CO₂ (est.) · about <strong>AED ${aed}</strong> (est.)`,
+  hHead:["Date","Place","In (kg)","Out (kg)","Yield","CO₂ (kg)"],
+  confirmClear:"Delete all saved burns on this device?",
+  eSand:"Enter at least one plain-sand cup (0%) with dry and wet weights. Wet must be at least the dry weight.",
+  sandSum:(b,t,m,p,more)=>`Plain sand held ${b}% of its dry weight in water. The best mix (${t}% biochar) held ${m}%, which is ${p}% ${more?"more":"less"} than plain sand.`,
+  sandOnly:(b)=>`Plain sand held ${b}% of its dry weight in water. Add biochar cups to compare.`,
+  done:(d,n)=>`${d} of ${n} done.`, ready:" Safety checks complete, ready to light.", notReady:" Finish the 'Before you light' list first.",
+  before:["Outdoors, on open sand, away from buildings, cars, dry plants and fuel","At least two people present, one of them supervising","Fire extinguisher, water and a shovel ready","Heat gloves, face shield, long sleeves and closed shoes on","Wind is light (no burning in strong wind)","Palm waste is dry and cut into pieces of 30 cm or less","Palm waste weighed and written down (kg in)"],
+  during:["Light a small layer of dry pieces at the bottom","Add the next thin layer only when the top is glowing and covered in ash","Keep the flame on top steady. Heavy smoke means the layer is too thick or wet","When full and glowing, quench with water from the top, then flood","Check for hot spots before leaving","Dry and weigh the biochar (kg out), then log the burn in tab 1"]
+ },
+ ar: {
+  title:"لا نحرق شيئاً – سجل الحرق",
+  sub:"حوّل مخلفات النخيل إلى فحم حيوي بدلاً من حرقها. سجّل كل عملية، واعرف ما وفّرته، وأرسل للمزارع تقريراً بسيطاً.",
+  who:"لمشغّل الفرن: أنت تسجّل الحرق، والمزارع يستلم التقرير.",
+  tab1:"١. تسجيل حرق", tab2:"٢. اختبار الرمل", tab3:"٣. قائمة السلامة", tab4:"٤. سجلاتي",
+  burnDetails:"تفاصيل الحرق", lDate:"التاريخ", lPlace:"المزرعة أو المكان", optional:"(اختياري)", phPlace:"مثال: مزرعة في ليوا",
+  lIn:"مخلفات النخيل الداخلة (كغ)", hIn:"زِنها بعد أن تجف في الشمس",
+  lOut:"الفحم الحيوي الناتج (كغ)", hOut:"زِنه بعد أن يجف",
+  lPeak:"أعلى درجة حرارة في الفرن (°م)", optSensor:"(اختياري، من الحساس)",
+  lSmoke:"الدخان أثناء الحرق", sLow:"قليل أو لا يوجد", sMed:"متوسط", sHeavy:"كثيف",
+  lNotes:"ملاحظات", phNotes:"أي شيء سار جيداً أو بشكل سيئ", calc:"احسب",
+  result:"النتيجة", kAvoid:"كغ من مخلفات النخيل لم تُحرق", kYield:"نسبة الإنتاج (الفحم ÷ المخلفات)",
+  kCO2:"كغ ثاني أكسيد الكربون لم يصل للهواء (تقدير)", kAED:"القيمة المحتملة كرصيد كربون (تقدير)",
+  mixTitle:"كم نخلة يكفي هذا الفحم الحيوي؟",
+  mixHint:"دليل مبدئي: اخلط الفحم الحيوي في أعلى ٢٠ سم من التربة حول كل نخلة. أكّد الكمية الأفضل باختبار الرمل.",
+  lRate:"نسبة الخلط", lDia:"عرض منطقة الجذور (م)", lPer:"الفحم لكل نخلة",
+  msgTitle:"تقرير للمزارع", wa:"أرسل عبر واتساب", copy:"انسخ التقرير", save:"احفظ في سجلاتي",
+  sandTitle:"اختبار حفظ الماء",
+  sandIntro:"يوضح هذا الاختبار كم يزيد الماء الذي يحفظه الرمل عند خلطه بالفحم الحيوي.",
+  sandS1:"اعمل ثقوباً صغيرة في أسفل كل كوب.",
+  sandS2:"املأ كل كوب برمل جاف (مثلاً ٥٠٠ غ). اخلط الفحم الحيوي في بعض الأكواب: ٢٪ تعني ١٠ غ من الفحم في ٥٠٠ غ من الرمل.",
+  sandS3:"زِن كل كوب وهو جاف واكتب الوزن.",
+  sandS4:"صب الماء حتى يخرج من الأسفل. غطِّ الكوب واتركه يصفّي ساعة على الأقل.",
+  sandS5:"زِن كل كوب مرة أخرى (مبلل) وأدخل الوزنين أدناه.",
+  sandPartial:"لا تحتاج لملء كل الصفوف. يكفي الرمل العادي (٠٪) ومستوى واحد على الأقل من الفحم للمقارنة.",
+  thBio:"الفحم الحيوي", thCup:"الكوب", thDry:"جاف (غ)", thWet:"مبلل (غ)", compare:"قارن",
+  held:"الماء المحفوظ", thCups:"الأكواب", thHeld:"الماء المحفوظ (٪ من الوزن الجاف)", thVs:"مقارنة بالرمل العادي",
+  before:"قبل الإشعال", during:"أثناء الحرق وبعده",
+  myBurns:"سجلاتي", csv:"تنزيل كملف CSV", clear:"مسح السجلات المحفوظة",
+  foot:"نموذج أولي ٠٫٣. أرقام ثاني أكسيد الكربون تقديرية وليست أرصدة كربون معتمدة. القيمة بالدرهم مبنية على نحو ١٣٦ دولاراً للطن (متوسط سعر أرصدة إزالة الكربون بالفحم الحيوي في ٢٠٢٦) وليست مالاً مكتسباً بعد. السجلات تُحفظ على هذا الجهاز فقط. النص العربي بحاجة لمراجعة من متحدث أصلي. صُنع بمساعدة أدوات الذكاء الاصطناعي (Claude).",
+  eIn:"أدخل وزن مخلفات النخيل بالكيلوغرام (أكثر من صفر).",
+  eOut:"أدخل وزن الفحم الحيوي بالكيلوغرام.",
+  eOutMore:"لا يمكن أن يكون الفحم الناتج أكثر من المخلفات الداخلة. راجع الأرقام.",
+  eZero:"الفحم الناتج صفر. إذا لم ينتج شيء فقد تحول الحرق إلى رماد. راجع الأرقام.",
+  eHuge:"هذا أكثر من ٥٠٠٠ كغ في حرق واحد. راجع الرقم (كغ وليس غرام).",
+  wBig:"أكثر من ٢٠٠ كغ في حرق واحد أمر غير معتاد لفرن مزرعة صغير. راجع الوزن.",
+  wSmall:"أقل من ١ كغ من المخلفات كمية صغيرة جداً. راجع الوحدات (كغ وليس طن).",
+  wLow:"نسبة الإنتاج منخفضة (أقل من ١٠٪). على الأرجح استمر الحرق أكثر من اللازم وتحول الفحم إلى رماد. أطفئه بالماء في وقت أبكر.",
+  wHigh:"نسبة الإنتاج مرتفعة جداً (أكثر من ٤٠٪). قد لا تكون كل المخلفات تحولت إلى فحم. تحقق من وجود قطع بنية غير محترقة.",
+  wTemp:"أعلى درجة حرارة كانت أقل من ٤٥٠ درجة. قد يكون الفحم أقل ثباتاً، لذا تقدير ثاني أكسيد الكربون غالباً أعلى من الحقيقي.",
+  wSmoke:"الدخان الكثيف يعني عادة أن الطبقات سميكة أو أن المخلفات رطبة. أضف طبقات أرق واستخدم مخلفات أجف.",
+  scale:(y,c,co2,aed)=>`بهذه النسبة، كل طن من مخلفات النخيل يعطي نحو ${c} كغ من الفحم الحيوي، ويمنع نحو ${co2} كغ من ثاني أكسيد الكربون من الوصول للهواء، وقد تبلغ قيمته نحو ${aed} درهم كرصيد لإزالة الكربون.`,
+  mixOut:(n,per)=>`فحم هذا الحرق يكفي نحو ${n} نخلة، بمعدل ${per} كغ لكل نخلة.`,
+  copied:"تم نسخ التقرير.", copyFail:"تعذر النسخ تلقائياً. حدد نص التقرير وانسخه.",
+  saved:"تم الحفظ في سجلاتي على هذا الجهاز.", savedMem:"تم الحفظ لهذه الزيارة فقط (المتصفح يمنع التخزين).",
+  noBurns:"لا توجد سجلات محفوظة بعد.",
+  hist:(n,m,c,co2,aed)=>`<strong>${n}</strong> عملية حرق · <strong>${m}</strong> كغ مخلفات لم تُحرق · <strong>${c}</strong> كغ فحم حيوي · <strong>${co2}</strong> كغ ثاني أكسيد الكربون (تقدير) · نحو <strong>${aed} درهم</strong> (تقدير)`,
+  hHead:["التاريخ","المكان","داخل (كغ)","ناتج (كغ)","النسبة","CO₂ (كغ)"],
+  confirmClear:"حذف كل السجلات المحفوظة على هذا الجهاز؟",
+  eSand:"أدخل كوباً واحداً على الأقل من الرمل العادي (٠٪) بالوزنين الجاف والمبلل. يجب أن يكون الوزن المبلل أكبر أو يساوي الجاف.",
+  sandSum:(b,t,m,p,more)=>`الرمل العادي حفظ ${b}٪ من وزنه الجاف ماءً. أفضل خلطة (${t}٪ فحم حيوي) حفظت ${m}٪، أي ${more?"أكثر":"أقل"} بنسبة ${p}٪ من الرمل العادي.`,
+  sandOnly:(b)=>`الرمل العادي حفظ ${b}٪ من وزنه الجاف ماءً. أضف أكواباً بالفحم للمقارنة.`,
+  done:(d,n)=>`تم ${d} من ${n}.`, ready:" اكتملت فحوص السلامة، جاهز للإشعال.", notReady:" أكمل قائمة «قبل الإشعال» أولاً.",
+  before:["في الخارج، على رمل مفتوح، بعيداً عن المباني والسيارات والنباتات الجافة والوقود","وجود شخصين على الأقل، أحدهما مشرف","طفاية حريق وماء ومجرفة جاهزة","قفازات حرارية وواقي وجه وأكمام طويلة وأحذية مغلقة","الرياح خفيفة (لا حرق في الرياح القوية)","مخلفات النخيل جافة ومقطعة إلى قطع ٣٠ سم أو أقل","تم وزن المخلفات وتسجيل الوزن (كغ داخل)"],
+  during:["أشعل طبقة صغيرة من القطع الجافة في الأسفل","أضف الطبقة الرقيقة التالية فقط عندما يتوهج السطح ويغطيه الرماد","حافظ على لهب ثابت في الأعلى. الدخان الكثيف يعني أن الطبقة سميكة أو رطبة","عندما يمتلئ ويتوهج، أطفئه بالماء من الأعلى ثم أغرقه","تحقق من عدم وجود نقاط ساخنة قبل المغادرة","جفف الفحم الحيوي وزِنه (كغ ناتج)، ثم سجّل الحرق في التبويب ١"]
+ }
+};
+let lang = "en";
+try { const s = localStorage.getItem("bn_lang"); if (s) lang = s; else if ((navigator.language||"").toLowerCase().startsWith("ar")) lang = "ar"; } catch (e) {}
+const t = k => T[lang][k];
 
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i]").forEach(el => { const v = T[lang][el.dataset.i]; if (typeof v === "string") el.textContent = v; });
+  document.querySelectorAll("[data-ph]").forEach(el => { el.placeholder = T[lang][el.dataset.ph]; });
+  $("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+  renderChecks();
+  if (current) renderResult();
+  if (!$("tab-history").classList.contains("hidden")) renderHistory();
+  if (!$("sandResult").classList.contains("hidden")) runSand(true);
+}
+$("langBtn").addEventListener("click", () => {
+  lang = lang === "ar" ? "en" : "ar";
+  try { localStorage.setItem("bn_lang", lang); } catch (e) {}
+  applyLang();
+});
+
+// ---------------- tabs ----------------
+document.querySelectorAll(".tab").forEach(tb => tb.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === tb));
+  ["log","sand","check","history"].forEach(n => $("tab-"+n).classList.toggle("hidden", n !== tb.dataset.tab));
+  if (tb.dataset.tab === "history") renderHistory();
+}));
 $("date").valueAsDate = new Date();
 
-// ---------- storage (optional, per device) ----------
-function loadRuns() { try { return JSON.parse(localStorage.getItem("bn_runs") || "[]"); } catch (e) { return memRuns; } }
+// ---------------- storage ----------------
 let memRuns = [];
+function loadRuns() { try { return JSON.parse(localStorage.getItem("bn_runs") || "[]"); } catch (e) { return memRuns; } }
 function saveRuns(r) { memRuns = r; try { localStorage.setItem("bn_runs", JSON.stringify(r)); return true; } catch (e) { return false; } }
 
-// ---------- 1. calculation ----------
+// ---------------- helpers ----------------
 function num(id) { const v = parseFloat($(id).value); return isNaN(v) ? null : v; }
 function fmt(x, d=1) { return Number(x).toFixed(d); }
+function co2For(charKg) { return charKg * CARBON_FRACTION * PERMANENCE * CO2_PER_C; }
+function aedFor(co2Kg) { return co2Kg / 1000 * USD_PER_T_CO2 * AED_PER_USD; }
+function fmtAED(x) { return fmt(x, x < 100 ? 1 : 0); }
 
+// ---------------- 1. calculate ----------------
 $("calcBtn").addEventListener("click", () => {
   $("logErr").textContent = "";
   const mIn = num("massIn"), cOut = num("charOut"), peak = num("peak");
-  if (mIn === null || mIn <= 0) { $("logErr").textContent = "Enter the dry palm waste weight in kg (more than 0)."; return; }
-  if (cOut === null || cOut < 0) { $("logErr").textContent = "Enter the dry biochar weight in kg."; return; }
-  if (cOut > mIn) { $("logErr").textContent = "Biochar out can't be more than palm waste in. Check the numbers."; return; }
-
-  const yieldPct = cOut / mIn * 100;
-  const carbon = cOut * CARBON_FRACTION;
-  const co2 = carbon * PERMANENCE * CO2_PER_C;
-  const date = $("date").value || new Date().toISOString().slice(0,10);
-  const place = $("place").value.trim();
-  const smoke = $("smoke").value;
-
-  current = { date, place, massIn:mIn, charOut:cOut, peak, smoke, notes:$("notes").value.trim(),
-              yieldPct:+fmt(yieldPct), co2:+fmt(co2) };
-
-  $("rYield").textContent = fmt(yieldPct) + "%";
-  $("rCO2").textContent = fmt(co2);
-  $("rAvoid").textContent = fmt(mIn);
-
-  const warns = [];
-  if (yieldPct < 10) warns.push("Yield is low (under 10%). The burn probably went too far and turned char into ash. Quench earlier next time.");
-  if (yieldPct > 40) warns.push("Yield is very high (over 40%). Part of the waste may not have fully turned into char. Check for brown, unburned pieces.");
-  if (peak !== null && peak < 450) warns.push("Peak temperature was under 450 °C. The char may be less stable, so the CO₂ estimate is probably too high for this burn.");
-  if (smoke === "heavy") warns.push("Heavy smoke usually means the layers were too thick or the waste was wet. Add thinner layers and use drier waste.");
-  $("rWarn").innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join("");
-
-  const where = place ? ` at ${place}` : "";
-  const whereAr = place ? ` في ${place}` : "";
-  const smokeEn = {low:"little or none", medium:"some", heavy:"heavy"}[smoke];
-  const smokeAr = {low:"قليل أو لا يوجد", medium:"متوسط", heavy:"كثيف"}[smoke];
-  let noteEn = "", noteAr = "";
-  if (yieldPct < 10) {
-    noteEn = `\n⚠ Note: the yield was low (${fmt(yieldPct)}%). The burn probably went too far. Quench earlier next time.`;
-    noteAr = `\n⚠ ملاحظة: كانت نسبة الإنتاج منخفضة (${fmt(yieldPct)}٪). على الأرجح استمر الحرق أكثر من اللازم. أطفئه بالماء في وقت أبكر في المرة القادمة.`;
-  } else if (yieldPct > 40) {
-    noteEn = `\n⚠ Note: the yield was very high (${fmt(yieldPct)}%). Some waste may not have fully turned into biochar. Check for brown, unburned pieces.`;
-    noteAr = `\n⚠ ملاحظة: كانت نسبة الإنتاج مرتفعة جداً (${fmt(yieldPct)}٪). قد لا تكون كل المخلفات قد تحولت إلى فحم حيوي. تحقق من وجود قطع بنية غير محترقة.`;
-  }
-  const tempEn = peak !== null ? `\n• Peak temperature: ${fmt(peak,0)} °C. Smoke: ${smokeEn}.` : `\n• Smoke: ${smokeEn}.`;
-  const tempAr = peak !== null ? `\n• أعلى درجة حرارة: ${fmt(peak,0)} درجة مئوية. الدخان: ${smokeAr}.` : `\n• الدخان: ${smokeAr}.`;
-  $("msgEn").textContent =
-`Burn Nothing – burn report (${date})${where}
-• ${fmt(mIn)} kg of palm waste was turned into ${fmt(cOut)} kg of biochar instead of being burned (yield ${fmt(yieldPct)}%).${tempEn}
-• Estimated CO₂ locked away: ${fmt(co2)} kg. This is an estimate of the carbon kept out of the air, not a certified figure.
-• Next step: mix the biochar into the soil around your palms. We will confirm the right amount for your soil with you.${noteEn}`;
-  $("msgAr").textContent =
-`لا نحرق شيئاً – تقرير الحرق (${date})${whereAr}
-• تم تحويل ${fmt(mIn)} كغ من مخلفات النخيل إلى ${fmt(cOut)} كغ من الفحم الحيوي بدلاً من حرقها (نسبة الإنتاج ${fmt(yieldPct)}٪).${tempAr}
-• ثاني أكسيد الكربون المخزّن (تقديرياً): ${fmt(co2)} كغ. هذا تقدير للكربون الذي لم يصل إلى الهواء، وليس رقماً معتمداً.
-• الخطوة التالية: اخلط الفحم الحيوي مع التربة حول النخيل، وسنؤكد معك الكمية المناسبة لتربتك.${noteAr}`;
+  const fail = k => { $("logErr").textContent = t(k); $("resultCard").classList.add("hidden"); current = null; };
+  if (mIn === null || mIn <= 0) return fail("eIn");
+  if (mIn > 5000) return fail("eHuge");
+  if (cOut === null || cOut < 0) return fail("eOut");
+  if (cOut > mIn) return fail("eOutMore");
+  if (cOut === 0) return fail("eZero");
+  const yieldPct = cOut / mIn * 100, co2 = co2For(cOut), aed = aedFor(co2);
+  current = { date: $("date").value || new Date().toISOString().slice(0,10), place: $("place").value.trim(),
+              massIn:mIn, charOut:cOut, peak, smoke:$("smoke").value, notes:$("notes").value.trim(),
+              yieldPct:+fmt(yieldPct), co2:+fmt(co2), aed:+fmt(aed,1) };
+  renderResult();
   $("actionNote").textContent = "";
   $("resultCard").classList.remove("hidden");
   $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
 });
 
-function fullMessage() { return $("msgEn").textContent + "\n\n" + $("msgAr").textContent; }
+function warnings(c) {
+  const w = [];
+  if (c.massIn > 200) w.push("wBig");
+  if (c.massIn < 1) w.push("wSmall");
+  if (c.yieldPct < 10) w.push("wLow");
+  if (c.yieldPct > 40) w.push("wHigh");
+  if (c.peak !== null && c.peak < 450) w.push("wTemp");
+  if (c.smoke === "heavy") w.push("wSmoke");
+  return w;
+}
 
-$("waBtn").addEventListener("click", () => {
-  window.open("https://wa.me/?text=" + encodeURIComponent(fullMessage()), "_blank");
-});
+function mixCalc() {
+  const rate = parseFloat($("mixRate").value) / 100;
+  let dia = parseFloat($("mixDia").value); if (isNaN(dia) || dia <= 0) dia = 2;
+  const soilKg = Math.PI * (dia/2) ** 2 * MIX_DEPTH * SOIL_DENSITY;
+  const perPalm = soilKg * rate;
+  return { perPalm, palms: current ? current.charOut / perPalm : 0 };
+}
+function renderMix() {
+  const m = mixCalc();
+  $("mixPer").textContent = fmt(m.perPalm) + (lang === "ar" ? " كغ" : " kg");
+  $("mixOut").textContent = current ? t("mixOut")(fmt(m.palms, 1), fmt(m.perPalm)) : "";
+}
+$("mixRate").addEventListener("change", () => { renderMix(); if (current) buildMessages(); });
+$("mixDia").addEventListener("input", () => { renderMix(); if (current) buildMessages(); });
+
+function renderResult() {
+  const c = current;
+  $("rAvoid").textContent = fmt(c.massIn);
+  $("rYield").textContent = fmt(c.yieldPct) + "%";
+  $("rCO2").textContent = fmt(c.co2);
+  $("rAED").textContent = (lang === "ar" ? "" : "AED ") + fmtAED(c.aed) + (lang === "ar" ? " درهم" : "");
+  const perT = c.yieldPct / 100 * 1000, co2T = co2For(perT), aedT = aedFor(co2T);
+  $("rScale").textContent = t("scale")(fmt(c.yieldPct), fmt(perT, 0), fmt(co2T, 0), fmt(aedT, 0));
+  $("rWarn").innerHTML = warnings(c).map(k => `<div class="warn">${t(k)}</div>`).join("");
+  renderMix();
+  buildMessages();
+}
+
+function buildMessages() {
+  const c = current, m = mixCalc();
+  const smokeEn = {low:"little or none", medium:"some", heavy:"heavy"}[c.smoke];
+  const smokeAr = {low:"قليل أو لا يوجد", medium:"متوسط", heavy:"كثيف"}[c.smoke];
+  const w = warnings(c).filter(k => ["wLow","wHigh","wTemp","wSmoke"].includes(k));
+  const whereEn = c.place ? ` at ${c.place}` : "", whereAr = c.place ? ` في ${c.place}` : "";
+  const tempEn = c.peak !== null ? `\n• Hottest temperature: ${fmt(c.peak,0)} °C. Smoke: ${smokeEn}.` : `\n• Smoke: ${smokeEn}.`;
+  const tempAr = c.peak !== null ? `\n• أعلى درجة حرارة: ${fmt(c.peak,0)} درجة مئوية. الدخان: ${smokeAr}.` : `\n• الدخان: ${smokeAr}.`;
+  $("msgEn").textContent =
+`Burn Nothing – burn report (${c.date})${whereEn}
+• ${fmt(c.massIn)} kg of palm waste was turned into ${fmt(c.charOut)} kg of biochar instead of being burned (yield ${fmt(c.yieldPct)}%).${tempEn}
+• Estimated CO₂ kept out of the air: ${fmt(c.co2)} kg. As a carbon-removal credit this could be worth about AED ${fmtAED(c.aed)} (estimate, not yet paid).
+• Next step: mix the biochar into the top 20 cm of soil around your palms, about ${fmt(m.perPalm)} kg per palm (enough for about ${fmt(m.palms,1)} palms). We will confirm the best amount for your soil with you.` +
+  (w.length ? "\n⚠ " + w.map(k => T.en[k]).join("\n⚠ ") : "");
+  $("msgAr").textContent =
+`لا نحرق شيئاً – تقرير الحرق (${c.date})${whereAr}
+• تم تحويل ${fmt(c.massIn)} كغ من مخلفات النخيل إلى ${fmt(c.charOut)} كغ من الفحم الحيوي بدلاً من حرقها (نسبة الإنتاج ${fmt(c.yieldPct)}٪).${tempAr}
+• ثاني أكسيد الكربون الذي لم يصل للهواء (تقدير): ${fmt(c.co2)} كغ. كرصيد لإزالة الكربون قد تبلغ قيمته نحو ${fmtAED(c.aed)} درهم (تقدير، لم يُدفع بعد).
+• الخطوة التالية: اخلط الفحم الحيوي في أعلى ٢٠ سم من التربة حول النخيل، بمعدل نحو ${fmt(m.perPalm)} كغ لكل نخلة (يكفي نحو ${fmt(m.palms,1)} نخلة). سنؤكد معك الكمية الأفضل لتربتك.` +
+  (w.length ? "\n⚠ " + w.map(k => T.ar[k]).join("\n⚠ ") : "");
+}
+
+function fullMessage() { return $("msgAr").textContent + "\n\n" + $("msgEn").textContent; }
+$("waBtn").addEventListener("click", () => window.open("https://wa.me/?text=" + encodeURIComponent(fullMessage()), "_blank"));
 $("copyBtn").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(fullMessage()); $("actionNote").textContent = "Message copied."; }
-  catch (e) { $("actionNote").textContent = "Couldn't copy automatically. Select the message text and copy it."; }
+  try { await navigator.clipboard.writeText(fullMessage()); $("actionNote").textContent = t("copied"); }
+  catch (e) { $("actionNote").textContent = t("copyFail"); }
 });
 $("saveBtn").addEventListener("click", () => {
   if (!current) return;
-  const runs = loadRuns(); runs.push(current);
-  const ok = saveRuns(runs);
-  $("actionNote").textContent = ok ? "Saved to My burns on this device." : "Saved for this visit only (this browser blocks storage).";
+  const runs = loadRuns(); runs.push({...current});
+  $("actionNote").textContent = saveRuns(runs) ? t("saved") : t("savedMem");
 });
 
-// ---------- 2. sand test ----------
+// ---------------- 2. sand test ----------------
 const TREATMENTS = [0, 2, 4, 6];
-$("sandRows").innerHTML = TREATMENTS.map(t => [1,2,3].map(c => `
-  <tr><td>${c===1 ? t+"%" : ""}</td><td>${c}</td>
-  <td><input type="number" min="0" step="0.1" inputmode="decimal" data-t="${t}" data-k="dry"></td>
-  <td><input type="number" min="0" step="0.1" inputmode="decimal" data-t="${t}" data-k="wet"></td></tr>`).join("")).join("");
+$("sandRows").innerHTML = TREATMENTS.map(tr => [1,2,3].map(c => `
+  <tr><td>${c===1 ? tr+"%" : ""}</td><td>${c}</td>
+  <td><input type="number" min="0" step="0.1" inputmode="decimal" data-t="${tr}" aria-label="dry ${tr}% cup ${c}"></td>
+  <td><input type="number" min="0" step="0.1" inputmode="decimal" data-t="${tr}" aria-label="wet ${tr}% cup ${c}"></td></tr>`).join("")).join("");
 
-$("sandBtn").addEventListener("click", () => {
+function runSand(silent) {
   $("sandErr").textContent = "";
-  const rows = [...$("sandRows").querySelectorAll("tr")];
   const by = {};
-  rows.forEach(r => {
+  [...$("sandRows").querySelectorAll("tr")].forEach(r => {
     const [d, w] = r.querySelectorAll("input");
     const dry = parseFloat(d.value), wet = parseFloat(w.value);
-    const t = d.dataset.t;
-    if (!isNaN(dry) && !isNaN(wet) && dry > 0 && wet >= dry) (by[t] = by[t] || []).push((wet - dry) / dry * 100);
+    if (!isNaN(dry) && !isNaN(wet) && dry > 0 && wet >= dry) (by[d.dataset.t] = by[d.dataset.t] || []).push((wet - dry) / dry * 100);
   });
-  if (!by["0"]) { $("sandErr").textContent = "Enter at least one plain-sand cup (0%) with dry and wet weights. Wet must be at least the dry weight."; return; }
+  if (!by["0"]) { if (!silent) $("sandErr").textContent = t("eSand"); return; }
   const mean = a => a.reduce((s,x)=>s+x,0)/a.length;
-  const base = mean(by["0"]);
-  let best = null;
-  $("sandOut").innerHTML = TREATMENTS.filter(t => by[t]).map(t => {
-    const m = mean(by[t]); const diff = t === 0 ? "–" : (m >= base ? "+" : "") + fmt((m - base) / base * 100, 0) + "%";
-    if (t !== 0 && (!best || m > best.m)) best = { t, m };
-    return `<tr><td>${t}%</td><td>${by[t].length}</td><td>${fmt(m)}%</td><td>${diff}</td></tr>`;
+  const base = mean(by["0"]); let best = null;
+  $("sandOut").innerHTML = TREATMENTS.filter(tr => by[tr]).map(tr => {
+    const m = mean(by[tr]); const diff = tr === 0 ? "–" : (m >= base ? "+" : "") + fmt((m - base) / base * 100, 0) + "%";
+    if (tr !== 0 && (!best || m > best.m)) best = { tr, m };
+    return `<tr><td>${tr}%</td><td>${by[tr].length}</td><td>${fmt(m)}%</td><td>${diff}</td></tr>`;
   }).join("");
   $("sandSummary").textContent = best
-    ? `Plain sand held ${fmt(base)}% of its dry weight in water. The best mix (${best.t}% biochar) held ${fmt(best.m)}%, which is ${fmt((best.m-base)/base*100,0)}% ${best.m>=base?"more":"less"} than plain sand.`
-    : `Plain sand held ${fmt(base)}% of its dry weight in water. Add biochar cups to compare.`;
+    ? t("sandSum")(fmt(base), best.tr, fmt(best.m), fmt(Math.abs(best.m-base)/base*100,0), best.m >= base)
+    : t("sandOnly")(fmt(base));
   $("sandResult").classList.remove("hidden");
-});
-
-// ---------- 3. checklist ----------
-const before = [
-  "Outdoors, on open sand, away from buildings, cars, dry plants and fuel",
-  "At least two people present, one of them supervising",
-  "Fire extinguisher, water and a shovel ready",
-  "Heat gloves, face shield, long sleeves and closed shoes on",
-  "Wind is light (no burning in strong wind)",
-  "Palm waste is dry and cut into pieces of 30 cm or less",
-  "Palm waste weighed and written down (kg in)"
-];
-const during = [
-  "Light a small layer of dry pieces at the bottom",
-  "Add the next thin layer only when the top is glowing and covered in ash",
-  "Keep the flame on top steady. Heavy smoke means the layer is too thick or wet",
-  "When full and glowing, quench with water from the top, then flood",
-  "Check for hot spots before leaving",
-  "Dry and weigh the biochar (kg out), then log the burn in tab 1"
-];
-function renderChecks(id, items) {
-  $(id).innerHTML = items.map((t,i) => `<label class="check"><input type="checkbox" data-c="${id}${i}"> <span>${t}</span></label>`).join("");
 }
-renderChecks("checkBefore", before); renderChecks("checkDuring", during);
+$("sandBtn").addEventListener("click", () => runSand(false));
+
+// ---------------- 3. checklist ----------------
+const checked = new Set();
+function renderChecks() {
+  ["before","during"].forEach(key => {
+    const id = key === "before" ? "checkBefore" : "checkDuring";
+    $(id).innerHTML = T[lang][key].map((txt,i) => `<label class="check"><input type="checkbox" data-c="${key}${i}" ${checked.has(key+i)?"checked":""}> <span>${txt}</span></label>`).join("");
+  });
+  document.querySelectorAll("#tab-check input").forEach(x => x.addEventListener("change", () => {
+    x.checked ? checked.add(x.dataset.c) : checked.delete(x.dataset.c); updateChecks();
+  }));
+  updateChecks();
+}
 function updateChecks() {
   const all = document.querySelectorAll("#tab-check input"); const done = [...all].filter(x => x.checked).length;
   const beforeDone = [...document.querySelectorAll("#checkBefore input")].every(x => x.checked);
-  $("checkStatus").textContent = `${done} of ${all.length} done.` + (beforeDone ? " Safety checks complete, ready to light." : " Finish the 'Before you light' list first.");
+  $("checkStatus").textContent = t("done")(done, all.length) + (beforeDone ? t("ready") : t("notReady"));
 }
-document.querySelectorAll("#tab-check input").forEach(x => x.addEventListener("change", updateChecks)); updateChecks();
 
-// ---------- 4. history ----------
+// ---------------- 4. history ----------------
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function renderHistory() {
   const runs = loadRuns();
-  if (!runs.length) { $("historyBox").innerHTML = '<p class="hint">No burns saved yet.</p>'; return; }
+  if (!runs.length) { $("historyBox").innerHTML = `<p class="hint">${t("noBurns")}</p>`; return; }
   const tot = runs.reduce((a,r)=>({m:a.m+r.massIn, c:a.c+r.charOut, co2:a.co2+r.co2}), {m:0,c:0,co2:0});
-  $("historyBox").innerHTML = `<p><strong>${runs.length}</strong> burns · <strong>${fmt(tot.m)}</strong> kg waste not burned · <strong>${fmt(tot.c)}</strong> kg biochar · <strong>${fmt(tot.co2)}</strong> kg CO₂ stored (est.)</p>
-  <table><thead><tr><th>Date</th><th>Place</th><th>In (kg)</th><th>Out (kg)</th><th>Yield</th><th>CO₂ (kg)</th></tr></thead><tbody>
+  const h = t("hHead");
+  $("historyBox").innerHTML = `<p>${t("hist")(runs.length, fmt(tot.m), fmt(tot.c), fmt(tot.co2), fmtAED(aedFor(tot.co2)))}</p>
+  <table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>
   ${runs.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.place||"")}</td><td>${r.massIn}</td><td>${r.charOut}</td><td>${r.yieldPct}%</td><td>${r.co2}</td></tr>`).join("")}</tbody></table>`;
 }
 $("csvBtn").addEventListener("click", () => {
   const runs = loadRuns(); if (!runs.length) return;
-  const head = "date,place,mass_in_kg,char_out_kg,peak_c,smoke,yield_pct,co2_kg,notes";
-  const lines = runs.map(r => [r.date, r.place, r.massIn, r.charOut, r.peak ?? "", r.smoke, r.yieldPct, r.co2, r.notes].map(v => `"${String(v ?? "").replace(/"/g,'""')}"`).join(","));
-  const blob = new Blob([head + "\n" + lines.join("\n")], {type:"text/csv"});
+  const head = "date,place,mass_in_kg,char_out_kg,peak_c,smoke,yield_pct,co2_kg,value_aed_est,notes";
+  const lines = runs.map(r => [r.date, r.place, r.massIn, r.charOut, r.peak ?? "", r.smoke, r.yieldPct, r.co2, r.aed ?? fmt(aedFor(r.co2),0), r.notes].map(v => `"${String(v ?? "").replace(/"/g,'""')}"`).join(","));
+  const blob = new Blob(["\ufeff" + head + "\n" + lines.join("\n")], {type:"text/csv"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "burn_log.csv"; a.click();
 });
-$("clearBtn").addEventListener("click", () => { if (confirm("Delete all saved burns on this device?")) { saveRuns([]); renderHistory(); } });
+$("clearBtn").addEventListener("click", () => { if (confirm(t("confirmClear"))) { saveRuns([]); renderHistory(); } });
+
+applyLang();
+renderMix();
 </script>
 </body>
 </html>
