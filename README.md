@@ -2,53 +2,140 @@
 
 **Environment project – Al Dhafra, UAE**
 
-Turning the palm waste that Al Dhafra's date farms burn or dump into biochar, made on the farm, that goes back into the same salty, sandy soil to help it hold water. Every burn is measured, so the carbon it locks away can be verified.
+Al Dhafra's date farms burn or dump their palm waste. Burn Nothing turns that waste into **biochar** on the farm instead, with a low-cost flame-curtain kiln. The biochar goes back into the same salty, sandy soil to help it hold water, and every burn is measured, so the farmer can be rewarded for not burning instead of fined for burning.
 
-## The problem
+- **Try it (live):** https://hadhi-bo.github.io/burn-nothing/app/
+- **Demo video:** [`media/burn-nothing-demo.mp4`](media/burn-nothing-demo.mp4)
+- **User tests:** [`docs/testing.md`](docs/testing.md)
+- **Kiln and sensor design:** [`docs/design.md`](docs/design.md)
 
-- **Place:** the date farms of Liwa and Madinat Zayed, Al Dhafra.
-- **People:** small and family date farmers and the workers who run their farms.
-- **Problem:** every year these farms produce large amounts of palm waste (fronds and trimmings), with few affordable ways to get rid of it. Much of it ends up dumped or burned on the farm, which causes smoke and emissions and leads to fines. The same farms are losing productivity to salty, sandy soil that holds little water.
+---
 
-## What we are building
+## 1. The problem
 
-1. **The kiln:** a low-cost, mobile flame-curtain ("Kon-Tiki" type) kiln that turns dry palm waste into biochar on the farm. It burns off its own gases and needs no outside fuel.
-2. **The Burn Box:** an ESP32 sensor box with thermocouples and a load cell. It logs each burn's temperature curve and the mass in and out, giving every batch a verifiable record.
-3. **The proof tests:** side-by-side experiments showing how biochar changes water holding, evaporation and seedling survival in local sand watered with salty water.
-4. **The farmer message:** after each burn, the farmer gets a plain message saying what was made, how much carbon was locked away, and what to do with the char.
+**What we are protecting:** the soil and water of Al Dhafra's date farms, and the air around them.
 
-## How this differs from existing work
+**What threatens it:**
+- **Palm waste is burned on farms.** The UAE produces about 500,000 tonnes of palm waste a year [1]. Burning it on farms is illegal and is enforced in this region: in one inspection week in Madinat Zayed and Mahadir Liwa, inspectors fined 30 farmers for burning waste [2].
+- **The same farms are losing their soil to salt.** Abu Dhabi's soil survey found average soil salinity of 8–16 dS/m (highly saline), date palms losing about half their yield, and about 8,000 farms abandoned because of salinity [3]. Sandy soil holds very little water, so farms over-irrigate with salty groundwater.
 
-Biochar from date palm waste has already been shown to work in UAE soil by research centres and startups. What we focus on is the *last mile*: turning the waste into biochar **on the farm**, in a way a farmer can run themselves, **with every burn measured**, so the farmer is rewarded for not burning instead of fined for burning.
+**Who it's for:** small and family date farmers in Liwa and Madinat Zayed, and the workers who run their farms.
+
+## 2. What we built and how it works
+
+**The idea:** one machine for two problems. Palm waste goes into a mobile flame-curtain kiln on the farm. The flame on top burns off the smoke and gases from the layer below, so it runs much cleaner than an open fire and needs no outside fuel [4]. The biochar goes back into the soil around the palms, where it helps sandy soil hold water. Each burn is logged, so the carbon it locks away can be estimated and, later, sold as a carbon-removal credit.
+
+**The Burn Log app (working MVP):** https://hadhi-bo.github.io/burn-nothing/app/
+
+Built for the **kiln operator**: the operator logs the burn, and the farmer receives the report.
+1. **Log a burn:** enter the palm waste put in and the biochar taken out. The app shows:
+   - kg of waste not burned,
+   - the yield,
+   - the estimated CO₂ kept out of the air,
+   - the possible carbon-credit value in AED, plus what one tonne of waste would give.
+   
+   It warns about bad burns (low or high yield, low temperature, heavy smoke) and unrealistic weights.
+2. **How many palms it can treat:** a guide to how much biochar to mix in per palm, and how many palms this burn's biochar covers.
+3. **Report for the farmer**, in Arabic and English, with any warnings included, sent on WhatsApp.
+4. **Sand test:** step-by-step instructions for the water-holding test, and a comparison of sand with and without biochar.
+5. **Burn checklist:** safety checks before lighting, and the steps during the burn.
+6. **My burns:** saved burns with totals, and a CSV download.
+
+The whole app switches between **Arabic and English**, with plain-language labels.
+
+**The hardware (designed, not built yet):**
+- **Kiln:** a steel cone about 1.0 m wide at the top, 0.3 m at the base and 0.5 m deep, on a wheeled stand that tips to unload.
+- **Burn Box:** an ESP32 with three K-type thermocouples and a load cell that logs the temperature and mass of every burn.
+- Design, wiring and firmware are in [`docs/design.md`](docs/design.md) and [`firmware/`](firmware/). The same calculation as the app is in [`tools/carbon_estimate.py`](tools/carbon_estimate.py).
+
+## 3. How real people tested it
+
+Full records: [`docs/testing.md`](docs/testing.md)
+
+| Tester (role) | What they did | What they said | What we changed |
+|---|---|---|---|
+| Engineer | Logged two burns (40→10 kg and 40→3 kg), read the farmer message, did the sand test, read the checklist | Inputs simple, warning shown correctly. But the low-yield warning wasn't in the farmer message, it wasn't clear if all sand-test rows were needed, and the CO₂ figure could confuse farmers. Asked for biochar per palm, a clear benefit, and a native Arabic check | Warnings, temperature and smoke now in the message; CO₂ labelled as an estimate; sand test explains partial entry and has step-by-step instructions; biochar-per-palm guide; value shown in AED |
+
+**What we learned**
+1. **The farmer report is the product.** Anything the app knows about a burn must reach the farmer, not stay on screen.
+2. **Farmers won't log burns themselves.** The app is now built for a kiln operator, and the farmer gets the report.
+3. **Farmers need to see a benefit**, so the app now shows an estimated value in AED and how many palms the biochar can treat.
+4. **Plain words matter more than precision**, so the labels were rewritten and the app is now in Arabic and English.
+
+## 4. Changes since Milestone 3
+
+| Feedback | Change |
+|---|---|
+| Low-yield warning not in the farmer message | All burn warnings, yield, temperature and smoke now go into the report (AR + EN) |
+| "Dry kg" and "peak bed temperature" too technical | Labels rewritten in plain words ("weigh it after it has dried in the sun", "hottest temperature in the kiln") |
+| Needs to be Arabic-first | Full Arabic/English switch for the whole app, and the report puts Arabic first |
+| Farmers need to see the benefit | Estimated carbon-credit value in AED, per burn and per tonne of waste |
+| How much biochar per palm? | New guide: biochar per palm and how many palms each burn covers |
+| Sand test only makes sense if explained | Step-by-step instructions, and a note that partial entry is fine |
+| Checks for unrealistic inputs | Errors for zero biochar and more than 5,000 kg; warnings for more than 200 kg or less than 1 kg per burn |
+| A farmer won't log burns himself | App reframed for a kiln operator, with the farmer receiving the report |
+| CO₂ could confuse farmers | Labelled clearly as an estimate, not a certified figure |
+
+## 5. What's new about it (novelty)
+
+**What already exists, honestly:**
+- Biochar from date palm waste is known to work in UAE soil.
+- ICBA has an on-farm system with two drums that turns dried fronds into biochar at about 350 °C over 2+ hours [5].
+- The Abu Dhabi startup HyveGeo makes biochar from palm waste and mixes it into desert sand [6].
+
+**What is new in Burn Nothing:**
+- **It goes to the farm, not the other way round.** A small, mobile, no-fuel flame-curtain kiln means the waste never has to be collected and transported.
+- **Every burn is measured.** The Burn Box and Burn Log give each batch a temperature and mass record, which is the evidence a carbon credit needs.
+- **It turns a fine into income.** The farmer report shows what the burn saved and what it could be worth, in Arabic, on WhatsApp.
+- **It's built for a local operator,** so a young person from Liwa can run burns for several farms.
+
+## 6. Feasibility and impact
+
+**Who runs it:** a trained local kiln operator (for example a young person from Liwa) visits farms with the mobile kiln, runs the burn, logs it in the app, and sends the farmer the report.
+
+**Estimated costs (to confirm with quotes):**
+| Item | Estimated cost (AED) |
+|---|---|
+| Steel cone kiln on a wheeled stand (fabricated) | 800–1,500 |
+| Burn Box (ESP32, 3 thermocouples and boards, load cell, box, battery) | 350–500 |
+| Safety kit (extinguisher, gloves, face shield) | 200–300 |
+| **Total per kit** | **about 1,350–2,300** |
+
+**What one tonne of palm waste gives (from the app, at a 25% yield):** about 250 kg of biochar, about 477 kg of CO₂ kept out of the air, and about AED 238 if sold as a carbon-removal credit at the 2026 average biochar price (about USD 136 per tonne of CO₂) [7]. Selling real credits needs a recognised method and lab tests, so this is a later step. The first value to farmers is avoiding fines and improving their soil.
+
+**Who benefits:**
+- **farmers:** a legal way to get rid of waste, and better soil;
+- **local operators:** paid work;
+- **the region:** less smoke and less pressure on salty groundwater.
+
+## 7. Honest status
+
+- **Working:** the Burn Log app (all six parts above), in Arabic and English. The calculation is also in a tested Python tool.
+- **Designed, not built yet:** the steel kiln and the Burn Box hardware. **No real burn has been done yet**, and the CO₂ and AED figures are estimates.
+- **Safety:** burns only outdoors, supervised, with fire equipment, and never at the demo venue. We will ask the relevant authority before burning on any farm.
 
 ## Repository structure
 
 | Path | What it is |
 |---|---|
-| `app/index.html` | **Burn Log app (working core):** log a burn, yield + CO2 estimate, farmer report in English and Arabic, sand-test comparison, burn checklist. Live: https://hadhi-bo.github.io/burn-nothing/app/ |
-| `docs/design.md` | Kiln design, Burn Box design, carbon estimate method, test protocols, safety |
-| `docs/testing.md` | User test script, questions and record of tests |
-| `firmware/burn_box/burn_box.ino` | Burn Box firmware (ESP32): thermocouples + load cell, CSV logging |
-| `tools/carbon_estimate.py` | Turns a burn log (mass in/out) into yield and estimated CO2 stored |
-| `data/` | Burn logs and test results (filled in as tests run) |
+| `app/index.html` | The Burn Log app (working MVP) |
+| `media/burn-nothing-demo.mp4` | Demo video of the app |
+| `docs/design.md` | Kiln design, Burn Box wiring, carbon method, test protocols, safety, run sheet |
+| `docs/testing.md` | Test script, questions and the record of every test |
+| `firmware/burn_box/burn_box.ino` | Burn Box firmware (ESP32) |
+| `tools/carbon_estimate.py` | Carbon estimate tool (same method as the app) |
+| `data/` | Burn logs and test results, added as tests run |
 
-## Status
+## Sources
 
-- [x] Problem defined and checked against local sources
-- [x] Kiln design (first version) and test protocols written
-- [x] Burn Box firmware v0.1 written
-- [x] Carbon estimate tool written and tested on an example
-- [x] Burn Log app: working core for logging burns, reporting to farmers and comparing sand tests
-- [ ] User tests with at least 2 real people (see `docs/testing.md`)
-- [ ] Parts bought and Burn Box assembled
-- [ ] First test burn (supervised, safe outdoor site)
-- [ ] Water-holding and salt tests on real sand + biochar
-- [ ] Farm visit and feedback from real farmers (Milestone 3)
-
-## Safety
-
-Test burns are done only outdoors, under supervision, with fire safety equipment, and never inside the demo venue. We will ask the relevant authority before any burn on a farm.
+1. Eye of Riyadh, "Cash for palm waste initiative announced at Dibba palm exhibition": https://www.eyeofriyadh.com/news/details/cash-for-palm-waste-initiative-announced-at-dibba-palm-exhibition
+2. The National, "Abu Dhabi food authority inspection counters the burning of agricultural waste": https://thenationalnews.com/uae/health/abu-dhabi-food-authority-inspection-counters-the-burning-of-agricultural-waste-1.248884
+3. Abu Dhabi soil salinity survey, FAO Global Symposium on Salt-Affected Soils (2023): https://fao.org/fileadmin/user_upload/GSP/GSOWA23/GSOWA23_Presentations/DAY_2/Theme2-03-_Bayan_Athamneh-GSOWA23-_Abu_Dhabi_s_Integrated_Approach.pdf
+4. "Emissions and char quality of flame-curtain 'Kon Tiki' kilns for farmer-scale charcoal/biochar production" (dataset): https://datadryad.org/dataset/doi:10.5061/dryad.58m67
+5. ICBA, Biochar production system: https://iiqp.biosaline.org/sites/default/files/technology_innovation_biochar_production_system_web.pdf
+6. MENA Startup Digest, HyveGeo: https://menastartupdigest.com/?p=47044
+7. Regreener, "Carbon removal credit prices 2026": https://www.regreener.earth/blog/carbon-removal-credit-prices
 
 ## Use of AI tools
 
-We used Claude (Anthropic) to help with research, writing and code drafts. All testing, building and field work is done by the team.
+We used Claude (Anthropic) to help with research, writing and code. All testing, building and field work is done by the team.
