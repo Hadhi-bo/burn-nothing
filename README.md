@@ -4,6 +4,7 @@
 
 Al Dhafra's date farms burn or dump their palm waste. Burn Nothing turns that waste into **biochar** on the farm instead, with a low-cost flame-curtain kiln. The biochar goes back into the same salty, sandy soil to help it hold water, and every burn is measured, so the farmer can be rewarded for not burning instead of fined for burning.
 
+- **For the judges (what works, what is real, how to run it):** [`JUDGES.md`](JUDGES.md)
 - **Try it (live):** https://hadhi-bo.github.io/burn-nothing/app/
 - **Demo video:** [`media/burn-nothing-demo.mp4`](media/burn-nothing-demo.mp4)
 - **User tests:** [`docs/testing.md`](docs/testing.md)
