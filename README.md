@@ -81,9 +81,10 @@ Full records: [`docs/testing.md`](docs/testing.md)
 ## 5. What's new about it (novelty)
 
 **What already exists, honestly:**
-- Biochar from date palm waste is known to work in UAE soil.
+- Biochar from date palm waste is known to help sandy soil hold water, **in the lab**. A Masdar Institute study found soil with frond biochar could hold up to 40% more water [8]. A 2024 study found 1%, 3% and 5% date-palm biochar raised sandy soil's water retention by about 37%, 34% and 30% in soil columns [9]. Neither is a field result on a working farm; that is the gap we want to fill.
 - ICBA has an on-farm system with two drums that turns dried fronds into biochar at about 350 °C over 2+ hours [5].
 - The Abu Dhabi startup HyveGeo makes biochar from palm waste and mixes it into desert sand [6].
+- Desert Board (formerly Talah Board) turns palm fronds into building boards at factory scale, a different use of the same waste [1].
 
 **What is new in Burn Nothing:**
 - **It goes to the farm, not the other way round.** A small, mobile, no-fuel flame-curtain kiln means the waste never has to be collected and transported.
@@ -137,6 +138,8 @@ Full records: [`docs/testing.md`](docs/testing.md)
 5. ICBA, Biochar production system: https://iiqp.biosaline.org/sites/default/files/technology_innovation_biochar_production_system_web.pdf
 6. MENA Startup Digest, HyveGeo: https://menastartupdigest.com/?p=47044
 7. Regreener, "Carbon removal credit prices 2026": https://www.regreener.earth/blog/carbon-removal-credit-prices
+8. The National, "From palm waste to crop yields" (Masdar Institute study): https://www.thenationalnews.com/uae/environment/from-palm-waste-to-crop-yields-1.327854
+9. Alghamdi et al., "Date Palm Waste-Derived Biochar for Improving Hydrological Properties of Sandy Soil," Sustainability (MDPI), 2024: https://doi.org/10.3390/su162411081
 
 ## Use of AI tools
 
