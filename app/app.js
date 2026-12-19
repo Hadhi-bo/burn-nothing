@@ -268,10 +268,13 @@
       field('fc', t('farmCodeLabel'), t('farmCodeHelp'), codeInput, null, true),
       h('button', { class: 'btn', type: 'button', onclick: function () {
         var code = codeInput.value.trim().toUpperCase();
+        if (code === 'SAMPLE-A' || code === 'SAMPLE-B') { loadSample(); S.settings.includeSample = true; }
         var f = S.farms.filter(function (x) { return x.code === code; })[0];
         if (!code || !f) { setErr('fc', 'farmCodeUnknown'); return; }
         S.settings.role = 'farmer'; S.settings.farmCode = code; save(); location.hash = '#/'; render();
-      } }, t('continue')));
+      } }, t('continue')),
+      h('button', { class: 'btn secondary', type: 'button', style: 'margin-top:.75rem', onclick: function () { loadSample(); S.settings.includeSample = true; S.settings.role = 'farmer'; S.settings.farmCode = 'SAMPLE-A'; save(); location.hash = '#/'; render(); } }, t('tryFarmerSample')),
+      h('p', { class: 'muted small' }, t('tryFarmerSampleDesc')));
     var hero = h('section', { class: 'hero' },
       h('div', { class: 'heroart', 'aria-hidden': 'true' }, heroArt()),
       h('p', { class: 'kicker' }, t('heroKicker')),

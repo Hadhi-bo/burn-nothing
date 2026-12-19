@@ -1,6 +1,6 @@
 /* Burn Log service worker: app shell cached for offline use.
    Bump VERSION whenever any app file changes so phones pick up the update. */
-const VERSION = 'burnlog-v3';
+const VERSION = 'burnlog-v4';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'i18n.js', 'manifest.webmanifest',
   'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2', 'fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2', 'fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2',
