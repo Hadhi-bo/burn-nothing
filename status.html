@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Status | Burn Nothing</title>
+<meta name="description" content="An honest list of where Burn Nothing stands today.">
+<meta name="theme-color" content="#0E3B2A">
+<meta property="og:title" content="Burn Nothing">
+<meta property="og:description" content="Biochar instead of burning palm waste. Every burn measured and logged. Prototype stage.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="app/icons/logo.svg">
+<link rel="preload" href="app/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="app/icons/logo.svg" alt="" width="34" height="34">Burn Nothing</a>
+    <nav class="main" aria-label="Main"><a href="problem.html">Problem</a><a href="how-it-works.html">How it works</a><a href="designs.html">Designs</a><a href="science.html">Science</a><a href="safety.html">Safety</a><a href="status.html" aria-current="page">Status</a><a href="join.html">Join</a></nav>
+    <a class="btn pill lime" href="app/">Open the app</a>
+    <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><nav aria-label="Mobile"><a href="problem.html">Problem</a><a href="how-it-works.html">How it works</a><a href="designs.html">Designs</a><a href="science.html">Science</a><a href="safety.html">Safety</a><a href="status.html" aria-current="page">Status</a><a href="join.html">Join</a><a href="app/">Open the app</a></nav></details>
+  </div>
+</header>
+<main id="content">
+<div class="pagehead"><div class="wrap"><div class="eyebrow light">Project status</div><h1>Built, designed, and not built yet</h1><p class="lead">An honest list of where Burn Nothing stands today.</p></div></div>
+<section id="status" class="white">
+  <div class="wrap">
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Burn Log app</th><td><span class="tag ok">Built</span></td><td>Works offline. Burn log, farmer report (Arabic and English), cup test, safety checklist, dashboard, CSV export. Tested by two people.</td></tr>
+        <tr><th scope="row">Optional sync to a Google Sheet</th><td><span class="tag ok">Built</span></td><td>Script provided. The app works fully without it.</td></tr>
+        <tr><th scope="row">Burn Box firmware</th><td><span class="tag plan">Drafted</span></td><td>Code exists. Not tested on a real kiln.</td></tr>
+        <tr><th scope="row">Kiln and Burn Box hardware</th><td><span class="tag plan">Designed</span></td><td>Design notes only.</td></tr>
+        <tr><th scope="row">Full system (accounts, sensor upload, partner view)</th><td><span class="tag plan">Designed</span></td><td>Described in the architecture document.</td></tr>
+        <tr><th scope="row">A real burn on a farm</th><td><span class="tag no">Not done</span></td><td>No real burn has been done. We have no field results.</td></tr>
+        <tr><th scope="row">Rewards for not burning</th><td><span class="tag no">Not built</span></td><td>No reward has been set or paid. Only an idea for how it could work.</td></tr>
+        <tr><th scope="row">Partners</th><td><span class="tag no">None yet</span></td><td>We only list who we plan to approach.</td></tr>
+      </tbody></table></div>
+    <p class="small" style="margin-top:1rem">The app can show clearly labelled "Sample data" so that its screens can be tried. Sample data is invented for demonstration and is never mixed with real records without a visible label.</p>
+  </div>
+</section>
+<section class="nextpage"><div class="wrap"><a href="join.html"><span class="small">Next</span><span class="nt">Join &rarr;</span></a></div></section>
+<section class="ctaband"><div class="wrap"><div><h2>See the Burn Log in action</h2><p>Open the app and try it with clearly labelled sample data. It works offline, in Arabic and English.</p></div><div class="cta"><a class="btn pill lime" href="app/">Open the app</a><a class="btn pill ghost" href="join.html">Join the trials</a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fbig">Biochar,<br>not burning.</div>
+    <nav class="flinks" aria-label="Footer"><a href="index.html">Home</a><a href="problem.html">Problem</a><a href="how-it-works.html">How it works</a><a href="designs.html">Designs</a><a href="science.html">Science</a><a href="safety.html">Safety</a><a href="status.html">Status</a><a href="join.html">Join</a><a href="app/">Burn Log app</a></nav>
+    <div class="fnote">
+    <p><b>Burn Nothing</b>. Tatweer Hackathon, Edition 2, Track 1: Environment, "Protecting Al Dhafra's water and nature".</p>
+    <p>A prototype. No government body or partner supports or endorses this project. Photos on this page, if shown, are illustrative and credited in <a href="https://github.com/hadhi-bo/burn-nothing/blob/main/CREDITS.md">CREDITS.md</a>; otherwise the pictures are our own illustrations. <a href="https://github.com/hadhi-bo/burn-nothing">Source code</a>.</p>
+  </div>
+  </div>
+</footer>
+<script>
+/* Swap an illustration for a real photo only if the photo file exists in /img. */
+document.querySelectorAll('figure.photo').forEach(function (f) {
+  var src = f.getAttribute('data-src'); if (!src) return;
+  var im = new Image();
+  im.onload = function () {
+    im.alt = f.getAttribute('data-alt') || ''; im.loading = 'lazy';
+    var ill = f.querySelector('.ill'); if (ill) ill.replaceWith(im);
+    var c = f.querySelector('figcaption'); if (c) c.textContent = f.getAttribute('data-caption') || c.textContent;
+  };
+  im.src = src;
+});
+</script>
+</body>
+</html>

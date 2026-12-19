@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designs | Burn Nothing</title>
+<meta name="description" content="What we plan to build, and how it is meant to work. Both are designed, not built yet.">
+<meta name="theme-color" content="#0E3B2A">
+<meta property="og:title" content="Burn Nothing">
+<meta property="og:description" content="Biochar instead of burning palm waste. Every burn measured and logged. Prototype stage.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="app/icons/logo.svg">
+<link rel="preload" href="app/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="app/icons/logo.svg" alt="" width="34" height="34">Burn Nothing</a>
+    <nav class="main" aria-label="Main"><a href="problem.html">Problem</a><a href="how-it-works.html">How it works</a><a href="designs.html" aria-current="page">Designs</a><a href="science.html">Science</a><a href="safety.html">Safety</a><a href="status.html">Status</a><a href="join.html">Join</a></nav>
+    <a class="btn pill lime" href="app/">Open the app</a>
+    <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary><nav aria-label="Mobile"><a href="problem.html">Problem</a><a href="how-it-works.html">How it works</a><a href="designs.html" aria-current="page">Designs</a><a href="science.html">Science</a><a href="safety.html">Safety</a><a href="status.html">Status</a><a href="join.html">Join</a><a href="app/">Open the app</a></nav></details>
+  </div>
+</header>
+<main id="content">
+<div class="pagehead"><div class="wrap"><div class="eyebrow light">Designs</div><h1>The kiln and the Burn Box</h1><p class="lead">What we plan to build, and how it is meant to work. Both are designed, not built yet.</p></div></div>
+<section id="design" class="white">
+  <div class="wrap">
+    <div class="split">
+      <figure class="photo" data-src="img/kiln.jpg" data-alt="A flame-curtain biochar kiln in operation" data-caption="Illustrative photo: a flame-curtain kiln of a similar type. This is not our kiln. Credit and licence in CREDITS.md.">
+        <div class="ill" role="img" aria-label="Illustration of a cone-shaped kiln with a ring of flame at the top">
+          <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#EDE4CC"/><rect y="238" width="400" height="62" fill="#D9C99C"/>
+          <path d="M120 238l30-130h100l30 130z" fill="#4B524F"/><path d="M150 108h100" stroke="#2B2E2D" stroke-width="8"/>
+          <path d="M160 108c-6-26 10-34 8-56 16 14 20 30 14 40 8-8 12-22 10-36 22 20 30 36 20 52z" fill="#E8A33A"/><path d="M178 108c-4-16 6-22 6-34 10 8 12 18 8 26 6-4 8-12 8-20 10 10 12 22 4 28z" fill="#F6D98A"/>
+          <rect x="300" y="196" width="46" height="42" rx="5" fill="#1F5C3A"/><circle cx="323" cy="217" r="8" fill="#EFE6CF"/></svg>
+        </div>
+        <figcaption>Project illustration (not a photograph, and not a built kiln).</figcaption>
+      </figure>
+      <div>
+        <h3>Mobile flame-curtain kiln (designed, not built)</h3>
+        <p>Flame-curtain kilns, such as the open-top Kon-Tiki type, burn the smoke in a flame at the top while the waste below turns to charcoal. Our design is a mobile kiln that an operator can bring to a farm.</p>
+        <h3>Burn Box (designed, firmware drafted, not built)</h3>
+        <p>A small box that records the kiln's temperature during a burn, so a burn does not rely only on what the operator writes down. Firmware code exists in the repository, but it has not been tested on a real burn.</p>
+        <p><a href="https://github.com/hadhi-bo/burn-nothing/blob/main/docs/design.md">Read the design notes</a> and <a href="https://github.com/hadhi-bo/burn-nothing/blob/main/docs/architecture.md">the full-system architecture</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="nextpage"><div class="wrap"><a href="science.html"><span class="small">Next</span><span class="nt">Science &rarr;</span></a></div></section>
+<section class="ctaband"><div class="wrap"><div><h2>See the Burn Log in action</h2><p>Open the app and try it with clearly labelled sample data. It works offline, in Arabic and English.</p></div><div class="cta"><a class="btn pill lime" href="app/">Open the app</a><a class="btn pill ghost" href="join.html">Join the trials</a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fbig">Biochar,<br>not burning.</div>
+    <nav class="flinks" aria-label="Footer"><a href="index.html">Home</a><a href="problem.html">Problem</a><a href="how-it-works.html">How it works</a><a href="designs.html">Designs</a><a href="science.html">Science</a><a href="safety.html">Safety</a><a href="status.html">Status</a><a href="join.html">Join</a><a href="app/">Burn Log app</a></nav>
+    <div class="fnote">
+    <p><b>Burn Nothing</b>. Tatweer Hackathon, Edition 2, Track 1: Environment, "Protecting Al Dhafra's water and nature".</p>
+    <p>A prototype. No government body or partner supports or endorses this project. Photos on this page, if shown, are illustrative and credited in <a href="https://github.com/hadhi-bo/burn-nothing/blob/main/CREDITS.md">CREDITS.md</a>; otherwise the pictures are our own illustrations. <a href="https://github.com/hadhi-bo/burn-nothing">Source code</a>.</p>
+  </div>
+  </div>
+</footer>
+<script>
+/* Swap an illustration for a real photo only if the photo file exists in /img. */
+document.querySelectorAll('figure.photo').forEach(function (f) {
+  var src = f.getAttribute('data-src'); if (!src) return;
+  var im = new Image();
+  im.onload = function () {
+    im.alt = f.getAttribute('data-alt') || ''; im.loading = 'lazy';
+    var ill = f.querySelector('.ill'); if (ill) ill.replaceWith(im);
+    var c = f.querySelector('figcaption'); if (c) c.textContent = f.getAttribute('data-caption') || c.textContent;
+  };
+  im.src = src;
+});
+</script>
+</body>
+</html>
