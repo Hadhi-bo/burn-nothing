@@ -5,7 +5,7 @@ Turns one burn's numbers into yield and an estimate of CO2 stored in the char.
 
 Usage:
     python carbon_estimate.py --mass-in 40 --char-out 10
-    python carbon_estimate.py --mass-in 40 --char-out 10 --carbon-fraction 0.7 --permanence 0.8
+    python carbon_estimate.py --mass-in 40 --char-out 10 --carbon-fraction 0.65 --permanence 0.8
     python carbon_estimate.py --log ../data/run01.csv --mass-in 40 --char-out 10
 
 If a Burn Box CSV log is given, the tool also reports peak and average bed
@@ -21,7 +21,7 @@ import math
 CO2_PER_C = 44.0 / 12.0  # converts mass of carbon to mass of CO2
 
 
-def estimate(mass_in_kg, char_out_kg, carbon_fraction=0.65, permanence=0.8):
+def estimate(mass_in_kg, char_out_kg, carbon_fraction=0.70, permanence=0.74):
     if mass_in_kg <= 0:
         raise ValueError("mass_in_kg must be positive")
     if char_out_kg < 0 or char_out_kg > mass_in_kg:
@@ -72,8 +72,8 @@ def main():
     p = argparse.ArgumentParser(description="Burn Nothing carbon estimate")
     p.add_argument("--mass-in", type=float, required=True, help="dry feedstock mass in, kg")
     p.add_argument("--char-out", type=float, required=True, help="dry char mass out, kg")
-    p.add_argument("--carbon-fraction", type=float, default=0.65)
-    p.add_argument("--permanence", type=float, default=0.8)
+    p.add_argument("--carbon-fraction", type=float, default=0.70)
+    p.add_argument("--permanence", type=float, default=0.74)
     p.add_argument("--log", help="optional Burn Box CSV log")
     a = p.parse_args()
 

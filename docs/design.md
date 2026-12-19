@@ -93,8 +93,8 @@ For each burn:
 
 | Assumption | Starting value | How we'll confirm |
 |---|---|---|
-| Carbon fraction of the char | 0.65 | Lab analysis of a sample |
-| Permanence factor (share still stored after about 100 years) | 0.8 | Literature value for char made above about 450 °C. Will be confirmed by the temperature logs |
+| Carbon fraction of the char | 0.70 | Lab analysis of a sample |
+| Permanence factor (share still stored after about 100 years) | 0.74 | Literature value for char made above about 450 °C. Will be confirmed by the temperature logs |
 | 44/12 | 3.667 | Converts carbon mass to CO2 mass |
 
 Tool: `tools/carbon_estimate.py`.

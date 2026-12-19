@@ -12,14 +12,14 @@ Everything you need to check our working MVP, in one place.
 
 | Part | Status | Where to see it |
 |---|---|---|
-| **Burn Log app** (Arabic/English) | **Live and working.** All calculations, warnings, farmer report, sand test, checklist and burn history run in the browser. | [`app/index.html`](app/index.html), live link above |
+| **Burn Log app** (Arabic/English) | **Live and working.** Works offline. Burn logging with a safety checklist, warnings, farmer report, cup (sand) test, farms, burn history and CSV export all run in the browser. Sample data is clearly labelled; judges can open the farmer view with one tap ("See the farmer view with sample data", or farm code SAMPLE-A). | [`app/`](app/), live link above |
 | **Carbon estimate tool** (Python) | **Working**, with automatic checks. | [`tools/carbon_estimate.py`](tools/carbon_estimate.py), [`tools/test_carbon_estimate.py`](tools/test_carbon_estimate.py) |
 | **User tests** | **Real.** 2 testers (an engineer and a student), recorded by role. | [`docs/testing.md`](docs/testing.md) |
 | **Burn Box firmware** (ESP32) | **Written, not yet run on hardware.** | [`firmware/burn_box/burn_box.ino`](firmware/burn_box/burn_box.ino) |
 | **Sensor log in `data/`** | **Simulated, not measured.** Made by a script so the tool can be run end to end. | [`data/simulated_run00.csv`](data/simulated_run00.csv), [`tools/make_simulated_log.py`](tools/make_simulated_log.py) |
 | **Kiln and Burn Box hardware** | **Designed, not built.** No real burn has been done. | [`docs/design.md`](docs/design.md) |
-| **Sand-test numbers in the demo video** | **Example numbers**, labelled as such in the video. | – |
-| **Carbon value in AED** | **Estimate.** Uses a published average biochar removal-credit price; nothing is certified or sold. | README, sources section |
+| **App data in the demo video** | **Sample data**, labelled as such in the app and in the video. The voice-over is AI-generated. | [`media/burn-nothing-demo.mp4`](media/burn-nothing-demo.mp4) |
+| **Carbon value in AED** | **Estimate, in the README only.** Uses a published average biochar removal-credit price; nothing is certified or sold. The app shows no money values. | README, sources section |
 
 ## 2. Hardware
 
@@ -61,27 +61,26 @@ flowchart LR
 **Burn Box log** (one CSV per burn, printed by the firmware every 5 seconds):
 `time_s, T1_C, T2_C, T3_C, mass_kg`. T1 is the bottom of the bed, T2 the middle and T3 the rim.
 
-**Sand test:** 4 biochar levels (0, 1, 2, 4%) × 3 cups, each with a dry and a wet weight. The app averages the water held per level and compares it with plain sand.
+**Cup (sand) test:** one or more pairs of cups, plain sand and sand mixed with biochar, each weighed dry and wet. The app shows how much more water the biochar cup held.
 
 ## 4. Technical notes
 
-### The app: `app/index.html`
-- One HTML file with plain JavaScript. No framework, no server and no build step, so it runs from GitHub Pages or straight from the file.
-- **Language:** every label is in the dictionary `T.en` / `T.ar`. `applyLang()` swaps the text and sets `dir="rtl"` for Arabic.
+### The app: `app/`
+- Plain HTML, CSS and JavaScript: `index.html`, `app.js` (logic), `i18n.js` (Arabic and English text), `app.css`, and `sw.js` (a service worker so it works offline). No framework, no server and no build step.
+- **Language:** Arabic first, with English; the language button switches every label and sets right-to-left for Arabic.
 - **Calculations** (the same as the Python tool):
-  - `CO2 = char_kg × 0.65 (carbon share) × 0.8 (permanence) × 44/12`
-  - `AED = CO2_kg / 1000 × USD 136 × 3.6725`
-  - Biochar per palm: `root zone soil = π (width/2)² × 0.2 m × 1500 kg/m³`, `× mix rate`
-- **Checks:** `warnings()` flags yield under 10% or over 40%, temperature under 450 °C and heavy smoke. Input checks block impossible values (0 kg, more char than waste, over 5,000 kg) and hide the old result.
-- **Farmer report:** `buildMessages()` writes the Arabic report first, then the English one, including the warnings. The WhatsApp button opens `wa.me/?text=…`, so the operator chooses who to send it to.
-- **Storage:** `localStorage`, wrapped in try/catch, with an in-memory fallback.
+  - `CO2 = char_kg × 0.70 (carbon share) × 44/12 × 0.74 (share assumed to stay stable in soil)`, shown as an estimate
+  - Biochar per palm: a **2 kg starter dose** (a planning assumption to test on farms). A full 2% mix in the root zone would be about 18.8 kg per palm.
+- **Checks:** a burn cannot be saved until every safety checklist item is ticked. Warnings for yield under 10% or over 35%, temperature under 450 °C or over 800 °C, heavy smoke, and very small loads. Input checks block impossible values (0 kg, biochar equal to or more than the waste, over 5,000 kg).
+- **Farmer report:** Arabic or English, including the warnings, biochar per palm and the benefit in plain words; sent on WhatsApp, copied or printed.
+- **Storage:** on the device (`localStorage`). Sample data is labelled everywhere and can be hidden.
 
-**Run it:** open the live link, or download the repo and open `app/index.html` in any browser.
+**Run it:** open the live link, tap **Try it with sample data**, or download the repo and open `app/index.html`.
 
 **Try these:**
-1. 40 kg in, 10 kg out → 25% yield, about 19.1 kg CO2, about AED 9.5, and enough for 0.5 palms at 2%.
+1. Log a burn: 40 kg in, 10 kg out → 25% yield, about 19 kg CO₂ (estimate), and enough for 5 palms at 2 kg each.
 2. 40 kg in, 3 kg out → a low-yield warning, also in the farmer report.
-3. 40 kg in, 50 kg out → an error, and no result is shown.
+3. 40 kg in, 50 kg out → an error, and the burn can't be saved.
 4. Press **العربية** → the whole app switches to Arabic, right to left.
 
 ### Carbon tool: `tools/`
@@ -90,7 +89,7 @@ cd tools
 python test_carbon_estimate.py          # automatic checks -> "All checks passed."
 python carbon_estimate.py --mass-in 40 --char-out 10 --log ../data/simulated_run00.csv
 ```
-Expected output: yield 25.0%, CO2 stored 19.07 kg (the same as the app), and from the simulated log a peak bed temperature of about 627 °C and 42 min above 450 °C.
+Expected output: yield 25.0%, CO2 stored 18.99 kg (the same as the app), and from the simulated log a peak bed temperature of about 627 °C and 42 min above 450 °C.
 Needs only Python 3, no extra packages.
 
 ### Firmware: `firmware/burn_box/burn_box.ino`

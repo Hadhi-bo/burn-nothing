@@ -30,18 +30,12 @@ Al Dhafra's date farms burn or dump their palm waste. Burn Nothing turns that wa
 **The Burn Log app (working MVP):** https://hadhi-bo.github.io/burn-nothing/app/
 
 Built for the **kiln operator**: the operator logs the burn, and the farmer receives the report.
-1. **Log a burn:** enter the palm waste put in and the biochar taken out. The app shows:
-   - kg of waste not burned,
-   - the yield,
-   - the estimated CO₂ kept out of the air,
-   - the possible carbon-credit value in AED, plus what one tonne of waste would give.
-   
-   It warns about bad burns (low or high yield, low temperature, heavy smoke) and unrealistic weights.
-2. **How many palms it can treat:** a guide to how much biochar to mix in per palm, and how many palms this burn's biochar covers.
-3. **Report for the farmer**, in Arabic and English, with any warnings included, sent on WhatsApp.
-4. **Sand test:** step-by-step instructions for the water-holding test, and a comparison of sand with and without biochar.
-5. **Burn checklist:** safety checks before lighting, and the steps during the burn.
-6. **My burns:** saved burns with totals, and a CSV download.
+1. **Log a burn** in four steps: safety checklist (every item must be ticked), weights, fire and smoke, review. The app shows the yield and the estimated CO₂ kept out of the air, and warns about bad burns (low or high yield, low or high temperature, heavy smoke) and impossible weights.
+2. **Biochar per palm:** a 2 kg starter dose per palm (a planning assumption to test on farms), and how many palms this burn covers.
+3. **Report for the farmer**, in Arabic or English, with any warnings and the benefit in plain words, sent on WhatsApp.
+4. **Cup (sand) test:** compares how much water sand holds with and without biochar.
+5. **Farms and safety checklist:** farm records by code, and the checks before and during a burn.
+6. **Burns, dashboard and CSV export.** Farmers can open their own farm's view with a farm code; judges can tap "See the farmer view with sample data".
 
 The whole app switches between **Arabic and English**, with plain-language labels.
 
@@ -56,13 +50,13 @@ Full records: [`docs/testing.md`](docs/testing.md)
 
 | Tester (role) | What they did | What they said | What we changed |
 |---|---|---|---|
-| Engineer | Logged two burns (40→10 kg and 40→3 kg), read the farmer message, did the sand test, read the checklist | Inputs simple, warning shown correctly. But the low-yield warning wasn't in the farmer message, it wasn't clear if all sand-test rows were needed, and the CO₂ figure could confuse farmers. Asked for biochar per palm, a clear benefit, and a native Arabic check | Warnings, temperature and smoke now in the message; CO₂ labelled as an estimate; sand test explains partial entry and has step-by-step instructions; biochar-per-palm guide; value shown in AED |
-| Student | Logged a burn (40→3 kg), read the farmer message, looked at the sand test | Got the right result (7.5% yield, low-yield warning). But "dry kg" and "peak bed temperature" were hard to understand, the sand test needs the cup method explained, and a farmer won't log burns himself. Suggested an operator logs and the farmer gets the result; asked for a clear benefit and Arabic first | Plain labels; full Arabic version; step-by-step sand test; app rebuilt for a kiln operator; value in AED |
+| Engineer | Logged two burns (40→10 kg and 40→3 kg), read the farmer message, did the sand test, read the checklist | Inputs simple, warning shown correctly. But the low-yield warning wasn't in the farmer message, it wasn't clear if all sand-test rows were needed, and the CO₂ figure could confuse farmers. Asked for biochar per palm, a clear benefit, and a native Arabic check | Warnings, temperature and smoke now in the message; CO₂ labelled as an estimate; sand test explains partial entry and has step-by-step instructions; biochar-per-palm guide; benefit shown in plain words |
+| Student | Logged a burn (40→3 kg), read the farmer message, looked at the sand test | Got the right result (7.5% yield, low-yield warning). But "dry kg" and "peak bed temperature" were hard to understand, the sand test needs the cup method explained, and a farmer won't log burns himself. Suggested an operator logs and the farmer gets the result; asked for a clear benefit and Arabic first | Plain labels; full Arabic version; step-by-step sand test; app rebuilt for a kiln operator; benefit in plain words |
 
 **What we learned**
 1. **The farmer report is the product.** Anything the app knows about a burn must reach the farmer, not stay on screen.
 2. **Farmers won't log burns themselves.** The app is now built for a kiln operator, and the farmer gets the report.
-3. **Farmers need to see a benefit**, so the app now shows an estimated value in AED and how many palms the biochar can treat.
+3. **Farmers need to see a benefit**, so the farmer report now shows the benefit in plain words and how much biochar to mix in per palm.
 4. **Plain words matter more than precision**, so the labels were rewritten and the app is now in Arabic and English.
 
 ## 4. Changes since Milestone 3
@@ -72,7 +66,7 @@ Full records: [`docs/testing.md`](docs/testing.md)
 | Low-yield warning not in the farmer message | All burn warnings, yield, temperature and smoke now go into the report (AR + EN) |
 | "Dry kg" and "peak bed temperature" too technical | Labels rewritten in plain words ("weigh it after it has dried in the sun", "hottest temperature in the kiln") |
 | Needs to be Arabic-first | Full Arabic/English switch for the whole app, and the report puts Arabic first |
-| Farmers need to see the benefit | Estimated carbon-credit value in AED, per burn and per tonne of waste |
+| Farmers need to see the benefit | Benefit in plain words and biochar per palm in the farmer report (a carbon value in AED is kept as a README estimate only) |
 | How much biochar per palm? | New guide: biochar per palm and how many palms each burn covers |
 | Sand test only makes sense if explained | Step-by-step instructions, and a note that partial entry is fine |
 | Checks for unrealistic inputs | Errors for zero biochar and more than 5,000 kg; warnings for more than 200 kg or less than 1 kg per burn |
@@ -105,7 +99,7 @@ Full records: [`docs/testing.md`](docs/testing.md)
 | Safety kit (extinguisher, gloves, face shield) | 200–300 |
 | **Total per kit** | **about 1,350–2,300** |
 
-**What one tonne of palm waste gives (from the app, at a 25% yield):** about 250 kg of biochar, about 477 kg of CO₂ kept out of the air, and about AED 238 if sold as a carbon-removal credit at the 2026 average biochar price (about USD 136 per tonne of CO₂) [7]. Selling real credits needs a recognised method and lab tests, so this is a later step. The first value to farmers is avoiding fines and improving their soil.
+**What one tonne of palm waste gives (estimate, at a 25% yield):** about 250 kg of biochar, about 475 kg of CO₂ kept out of the air, and about AED 237 if sold as a carbon-removal credit at the 2026 average biochar price (about USD 136 per tonne of CO₂) [7]. Selling real credits needs a recognised method and lab tests, so this is a later step. The first value to farmers is avoiding fines and improving their soil.
 
 **Who benefits:**
 - **farmers:** a legal way to get rid of waste, and better soil;

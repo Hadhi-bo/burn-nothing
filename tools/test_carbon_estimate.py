@@ -4,12 +4,12 @@ from carbon_estimate import estimate, read_log
 
 r = estimate(40, 10)
 assert abs(r["yield_pct"] - 25.0) < 1e-9
-assert abs(r["co2_stored_kg"] - 19.0667) < 1e-3          # same number the Burn Log app shows
-assert abs(r["co2_per_tonne_feedstock_kg"] - 476.67) < 0.01
+assert abs(r["co2_stored_kg"] - 18.9933) < 1e-3          # same number the Burn Log app shows
+assert abs(r["co2_per_tonne_feedstock_kg"] - 474.83) < 0.01
 
 r = estimate(40, 3)
 assert abs(r["yield_pct"] - 7.5) < 1e-9                   # the low-yield case testers used
-assert abs(r["co2_stored_kg"] - 5.72) < 1e-2
+assert abs(r["co2_stored_kg"] - 5.698) < 1e-2
 
 for bad in [(0, 1), (40, 50), (40, -1)]:
     try:
