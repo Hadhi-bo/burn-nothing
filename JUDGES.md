@@ -3,7 +3,7 @@
 Everything you need to check our working MVP, in one place.
 
 **Try it now:** https://hadhi-bo.github.io/burn-nothing/app/ (works on a phone, no login, no install)
-**Demo video (about 70 s):** [`media/burn-nothing-demo.mp4`](media/burn-nothing-demo.mp4)
+**Demo video (about 1 min 50 s):** [`media/burn-nothing-demo.mp4`](media/burn-nothing-demo.mp4)
 **Full project write-up:** [`README.md`](README.md) · **User tests:** [`docs/testing.md`](docs/testing.md)
 
 ---
@@ -114,6 +114,6 @@ The repo was built over several commits from Milestone 2 onwards: design and fir
 
 ## 7. Screenshots
 
-| Log a burn | Farmer report (AR + EN) | My burns |
+| Operator home (sample data) | Log a burn, step 1 of 4 | Farmer report (sample data) |
 |---|---|---|
-| ![Log a burn](media/screen-log-a-burn.jpg) | ![Farmer report](media/screen-farmer-report.jpg) | ![My burns](media/screen-my-burns.jpg) |
+| ![Operator home](media/screen-dashboard.jpg) | ![Log a burn](media/screen-log-a-burn.jpg) | ![Farmer report](media/screen-farmer-report.jpg) |
